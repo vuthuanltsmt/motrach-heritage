@@ -1,0 +1,64 @@
+.tet-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Keep the homepage links below the seasonal artwork. */
+.tet-banner:not([hidden]) + .hero {
+    min-height: 0;
+    padding: 16px 0 22px;
+    background: #691d17;
+}
+
+.tet-banner:not([hidden]) + .hero .hero-content {
+    padding: 0;
+}
+
+.tet-banner:not([hidden]) + .hero .hero-content > :not(.hero-buttons) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.tet-banner:not([hidden]) + .hero .hero-buttons {
+    margin-top: 0;
+}
+
+.tet-banner .tet-mobile-greeting {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .tet-banner .tet-mobile-greeting {
+        display: block;
+        padding: 7px 12px;
+        background: #691d17;
+        color: #fff0c5;
+        font-weight: 700;
+        text-align: center;
+    }
+}
+.tet-banner:not([hidden]) + .hero {
+    display: none;
+}
+
+.tet-banner-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    background: #691d17;
+}
+
+.tet-banner-links a {
+    padding: 9px 14px;
+    border-radius: 6px;
+    background: #fff0c5;
+    color: #691d17;
+    font-weight: bold;
+    text-align: center;
+}
