@@ -1,9 +1,11 @@
-/* Trang trí Tết ở hai góc chân trang. */
+/* Di sản Mộ Trạch – Làng Tiến sĩ. Giữ tên lớp cũ để tương thích. */
 .footer.tet-village-footer {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     min-height: 360px;
+    box-sizing: border-box;
+    background-color: #600500;
     padding: 58px 20px 38px;
 }
 
@@ -14,13 +16,13 @@
     z-index: -1;
     pointer-events: none;
     bottom: 0;
-    width: 29%;
+    width: 33%;
     height: 100%;
     background-repeat: no-repeat;
     background-position: bottom center;
-    background-size: contain;
+    background-size: 100% 100%;
     transform-origin: bottom center;
-    animation: tet-village-sway 7s ease-in-out infinite alternate;
+    animation: none;
 }
 
 .footer.tet-village-footer::before {
@@ -36,7 +38,7 @@
 
 .footer.tet-village-footer > :not(.tet-footer-petals) {
     position: relative;
-    max-width: 40%;
+    max-width: 34%;
     margin-left: auto;
     margin-right: auto;
     overflow-wrap: anywhere;
@@ -58,7 +60,7 @@
     border-radius: 75% 15% 70% 25%;
     background: #f7a6ba;
     opacity: 0;
-    animation: tet-village-petal 9s linear infinite;
+    animation: none;
 }
 
 .tet-footer-petals span:nth-child(1) { left: 5%; animation-delay: -1s; }
@@ -85,7 +87,7 @@
     }
     .footer.tet-village-footer::before,
     .footer.tet-village-footer::after {
-        width: 46%;
+        width: 47%;
         height: clamp(140px, 25vw, 240px);
     }
     .footer.tet-village-footer > :not(.tet-footer-petals) {
