@@ -16,6 +16,114 @@
 <script defer src="js/cinematic-banner.js?v=1"></script>
 <link rel="stylesheet" href="css/home-latest-news.css?v=5.1.1">
 <link rel="stylesheet" href="css/tet-2027.css">
+<style>
+/* KẾT NỐI CỘNG ĐỒNG MỘ TRẠCH */
+
+.motrach-social {
+    text-align: center;
+    margin: 25px auto;
+    padding: 25px 15px;
+    border-top: 1px solid rgba(218,165,32,0.5);
+    border-bottom: 1px solid rgba(218,165,32,0.5);
+}
+
+.motrach-social h3 {
+    color: #F5D78E;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.motrach-social-divider {
+    width: 100px;
+    height: 2px;
+    background: #D4AF37;
+    margin: 12px auto;
+}
+
+.motrach-social p {
+    color: #F5E6C8;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.motrach-social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.motrach-social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+}
+
+.motrach-social-item[href] {
+    cursor: pointer;
+}
+
+.motrach-social-item[href]:hover {
+    transform: translateY(-5px);
+    color: #FFD700;
+}
+
+.motrach-social-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.zalo-icon {
+    background: #0068FF;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.facebook-icon {
+    background: #1877F2;
+    font-family: Arial, sans-serif;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.youtube-icon {
+    background: #FF0000;
+}
+
+@media (max-width: 600px) {
+    .motrach-social h3 {
+        font-size: 16px;
+    }
+
+    .motrach-social-links {
+        gap: 20px;
+    }
+
+    .motrach-social-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .motrach-social p {
+        font-size: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -443,6 +551,80 @@
     <p data-i18n="footer_slogan">
         Làng Tiến sĩ – Đất học – Đất văn hiến
     </p>
+    <!-- KẾT NỐI CỘNG ĐỒNG MỘ TRẠCH -->
+<div class="motrach-social">
+
+    <h3 data-i18n="footer_social_title">
+       <!-- KẾT NỐI CỘNG ĐỒNG MỘ TRẠCH -->
+<div class="motrach-social">
+
+    <h3 data-i18n="footer_social_title">
+        KẾT NỐI CỘNG ĐỒNG MỘ TRẠCH
+    </h3>
+
+    <div class="motrach-social-divider"></div>
+
+    <p data-i18n="footer_social_slogan">
+        Gìn giữ di sản – Kết nối quê hương –
+        Lan tỏa giá trị văn hiến
+    </p>
+
+    <div class="motrach-social-links">
+
+        <!-- ZALO -->
+        <a class="motrach-social-item"
+           href="https://zalo.me/0972348298"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Kết nối qua Zalo"
+           aria-label="Zalo">
+
+            <div class="motrach-social-icon zalo-icon">
+                Zalo
+            </div>
+
+            <span>Zalo</span>
+        </a>
+
+        <!-- FACEBOOK -->
+        <a class="motrach-social-item"
+           href="https://www.facebook.com/share/1TVPBMAEFS/"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Theo dõi Facebook"
+           aria-label="Facebook">
+
+            <div class="motrach-social-icon facebook-icon">
+                f
+            </div>
+
+            <span>Facebook</span>
+        </a>
+
+        <!-- YOUTUBE -->
+        <a class="motrach-social-item"
+           href="https://www.youtube.com/@vuthuanltsmt"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Xem kênh YouTube"
+           aria-label="YouTube">
+
+            <div class="motrach-social-icon youtube-icon">
+                <svg width="30" height="30"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path fill="white"
+                          d="M8 5v14l11-7z"/>
+                </svg>
+            </div>
+
+            <span>YouTube</span>
+        </a>
+
+    </div>
+
+</div>
+<!-- KẾT THÚC LIÊN KẾT MẠNG XÃ HỘI -->
 
     <p class="visit-counter" aria-live="polite">
         👁️ <span>Lượt truy cập / Visits:</span>
