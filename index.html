@@ -44,8 +44,18 @@
 
 .motrach-social p {
     color: #F5E6C8;
-    font-size: 14px;
+    font-size: 13px;
+    letter-spacing: 0;
     margin-bottom: 22px;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .motrach-social p {
+        white-space: normal;
+        font-size: 12px;
+        text-wrap: balance;
+    }
 }
 
 .motrach-social-links {
