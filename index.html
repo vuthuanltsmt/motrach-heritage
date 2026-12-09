@@ -134,6 +134,140 @@
     }
 }
 </style>
+<style>
+
+/* CHUYEN MUC UNG HO DINH LANG */
+
+.motrach-donate-section {
+    padding: 45px 20px;
+    background: #faf6eb;
+}
+
+.motrach-donate-card {
+    display: grid;
+    grid-template-columns: 45fr 55fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fffdf8;
+    border: 1px solid #d9bd82;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(80,45,15,0.10);
+}
+
+.motrach-donate-image {
+    position: relative;
+    min-height: 400px;
+    overflow: hidden;
+}
+
+.motrach-donate-image img {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.motrach-donate-image:hover img {
+    transform: scale(1.04);
+}
+
+.motrach-donate-content {
+    padding: 35px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.motrach-donate-heart {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.motrach-donate-content h2 {
+    color: #800000;
+    font-size: clamp(21px, 2.2vw, 30px);
+    line-height: 1.4;
+    margin: 0 0 15px;
+}
+
+.motrach-donate-divider {
+    width: 100px;
+    height: 2px;
+    background: #c6a052;
+    margin: 0 auto 15px;
+}
+
+.motrach-donate-slogan {
+    color: #96723c;
+    font-size: 16px;
+    font-weight: 600;
+    font-style: italic;
+    margin: 0 0 16px;
+}
+
+.motrach-donate-desc {
+    color: #655f55;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.motrach-donate-values {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.motrach-donate-values span {
+    padding: 8px 12px;
+    background: #f5ecd9;
+    border: 1px solid #e2c995;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #800000;
+}
+
+/* HIEN THI TREN DIEN THOAI */
+
+@media (max-width: 768px) {
+
+    .motrach-donate-section {
+        padding: 25px 15px;
+    }
+
+    .motrach-donate-card {
+        grid-template-columns: 1fr;
+    }
+
+    .motrach-donate-image {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+
+    .motrach-donate-content {
+        padding: 25px 18px;
+    }
+
+    .motrach-donate-desc {
+        font-size: 14px;
+    }
+
+    .motrach-donate-slogan {
+        font-size: 14px;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
@@ -481,67 +615,76 @@
 
 
 <!-- ỦNG HỘ -->
-<section
-    style="
-        padding: 50px 20px;
-        background: #fffaf0;
-        text-align: center;
-    "
->
-    <div
-        style="
-            max-width: 850px;
-            margin: auto;
-            background: white;
-            border-radius: 18px;
-            padding: 32px 24px;
-            box-shadow: 0 8px 24px rgba(0,0,0,.08);
-        "
-    >
+<!-- CHUNG TAY BAO TON DI SAN -->
+<section class="motrach-donate-section">
 
-        <div
-            style="
-                font-size: 42px;
-                margin-bottom: 10px;
-            "
-        >
-            ❤️
+    <div class="motrach-donate-card">
+
+        <!-- COT HINH ANH -->
+        <div class="motrach-donate-image">
+
+            <img
+                src="images/dinh-lang-ung-ho.jpg"
+                alt="Đình làng Mộ Trạch"
+                loading="lazy"
+            >
+
         </div>
 
-        <h2
-            data-i18n="donate_title"
-            style="
-                margin: 0 0 12px;
-                color: #800000;
-                font-size: 30px;
-            "
-        >
-            Chung tay tu sửa, trùng tu đình làng Mộ Trạch
-        </h2>
+        <!-- COT NOI DUNG -->
+        <div class="motrach-donate-content">
 
-        <p
-            data-i18n="donate_desc"
-            style="
-                max-width: 650px;
-                margin: 0 auto 22px;
-                line-height: 1.7;
-                color: #655f55;
-                font-size: 16px;
-            "
-        >
-            Kính mong bà con, con em quê hương và những người yêu mến di sản cùng chung tay ủng hộ tu sửa, trùng tu đình làng Mộ Trạch, góp phần gìn giữ và phát huy những giá trị lịch sử, văn hóa truyền thống cho các thế hệ mai sau.
-        </p>
+            <div class="motrach-donate-heart">
+                ❤️
+            </div>
 
-        <a
-            href="pages/donate.html"
-            class="btn btn-red"
-            data-i18n="donate_button"
-        >
-            ❤️ Ủng hộ tu sửa đình làng
-        </a>
+            <h2 data-i18n="donate_title">
+                Chung tay tu sửa, trùng tu đình làng Mộ Trạch
+            </h2>
+
+            <div class="motrach-donate-divider"></div>
+
+            <p class="motrach-donate-slogan">
+                Mỗi tấm lòng – Một đóng góp cho tương lai di sản.
+            </p>
+
+            <p class="motrach-donate-desc"
+               data-i18n="donate_desc">
+
+                Kính mong bà con, con em quê hương
+                và những người yêu mến di sản
+                cùng chung tay ủng hộ tu sửa,
+                trùng tu đình làng Mộ Trạch,
+                góp phần gìn giữ và phát huy
+                những giá trị lịch sử, văn hóa
+                truyền thống cho các thế hệ mai sau.
+
+            </p>
+
+            <div class="motrach-donate-values">
+
+                <span>🏛️ Bảo tồn kiến trúc</span>
+
+                <span>📜 Gìn giữ lịch sử</span>
+
+                <span>🤝 Trao truyền di sản</span>
+
+            </div>
+
+            <a href="pages/donate.html"
+               class="btn btn-red"
+               data-i18n="donate_button">
+
+                ❤️ Ủng hộ tu sửa đình làng
+
+            </a>
+
+        </div>
 
     </div>
+
 </section>
+<!-- KET THUC CHUYEN MUC UNG HO -->
 
     <div class="tet-footer-petals" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
