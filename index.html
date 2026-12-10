@@ -320,6 +320,128 @@
 
 /* KET THUC CAN CHINH MENU */
 </style>
+<style>
+
+/* TRANG TRI CHUYEN MUC KHAM PHA MO TRACH */
+
+.explore {
+    background: linear-gradient(
+        145deg, #680606, #a30909
+    );
+    padding: 55px 24px;
+}
+
+.explore .section-title h2 {
+    color: #f8dc9e;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3vw, 46px);
+    text-align: center;
+}
+
+.explore .title-line {
+    background: #d4af37;
+    width: 100px;
+    height: 3px;
+    margin: 18px auto;
+}
+
+.explore .section-title p {
+    color: #fff2d6;
+    text-wrap: balance;
+}
+
+.explore .explore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 35px auto 0;
+}
+
+.explore .explore-card {
+    display: flex;
+    flex-direction: column;
+    background: #fffaf0;
+    color: #800000;
+    padding: 0 0 24px;
+    border: 1px solid #d4af37;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.explore .explore-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.explore-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.explore-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.explore-card:hover .explore-image img {
+    transform: scale(1.06);
+}
+
+.explore .explore-card h3 {
+    color: #800000;
+    font-size: 24px;
+    margin: 20px 12px 10px;
+}
+
+.explore .explore-card p {
+    color: #655f55;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 0 18px;
+    margin: 0 0 15px;
+}
+
+.explore-card .explore-more {
+    display: block;
+    margin: auto auto 0;
+    color: #800000;
+    font-size: 14px;
+    font-weight: 700;
+    padding-top: 12px;
+}
+
+/* MAY TINH BANG */
+
+@media (max-width: 1100px) {
+    .explore .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+    .explore {
+        padding: 30px 15px;
+    }
+
+    .explore .explore-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -604,7 +726,11 @@
 
         <a href="pages/heritage.html" class="explore-card">
 
-            <div class="explore-icon">🏛️</div>
+           <div class="explore-image">
+    <img src="images/dinh-lang.jpg"
+         alt="Đình làng Mộ Trạch"
+         loading="lazy">
+</div>
 
             <h3 data-i18n="explore_heritage_title">
                 Di tích
@@ -613,14 +739,17 @@
             <p data-i18n="explore_heritage_desc">
                 Tìm hiểu các di tích tiêu biểu.
             </p>
-
+<span class="explore-more">Khám phá ngay →</span>
         </a>
 
 
         <a href="pages/map.html" class="explore-card">
 
-            <div class="explore-icon">🗺️</div>
-
+            <div class="explore-image">
+    <img src="images/map-mo-trach.png"
+         alt="Bản đồ di tích Mộ Trạch"
+         loading="lazy">
+</div>
             <h3 data-i18n="explore_map_title">
                 Bản đồ
             </h3>
@@ -628,13 +757,17 @@
             <p data-i18n="explore_map_desc">
                 Xác định vị trí và tìm đường đến di tích.
             </p>
-
+<span class="explore-more">Mở bản đồ →</span>
         </a>
 
 
         <a href="pages/heritage.html" class="explore-card">
 
-            <div class="explore-icon">🎧</div>
+            <div class="explore-image">
+    <img src="images/lang-than-vu-hon.jpg"
+         alt="Thuyết minh di sản Mộ Trạch"
+         loading="lazy">
+</div>
 
             <h3 data-i18n="explore_audio_title">
                 Thuyết minh
@@ -643,13 +776,17 @@
             <p data-i18n="explore_audio_desc">
                 Nghe câu chuyện về các di tích.
             </p>
-
+<span class="explore-more">Nghe thuyết minh →</span>
         </a>
 
 
         <a href="pages/heritage.html" class="explore-card">
 
-            <div class="explore-icon">🎬</div>
+            <div class="explore-image">
+    <img src="images/van-mieu.jpg"
+         alt="Video giới thiệu di sản Mộ Trạch"
+         loading="lazy">
+</div>
 
             <h3 data-i18n="explore_video_title">
                 Video
@@ -658,7 +795,7 @@
             <p data-i18n="explore_video_desc">
                 Xem hình ảnh và video giới thiệu.
             </p>
-
+<span class="explore-more">Xem video →</span>
         </a>
 
     </div>
