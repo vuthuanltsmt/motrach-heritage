@@ -442,6 +442,89 @@
 }
 
 </style>
+<style>
+
+/* THANH CHU CHAY MO TRACH */
+
+.motrach-ticker {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: #800000;
+    border-top: 2px solid #d4af37;
+    border-bottom: 2px solid #d4af37;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.motrach-ticker-label {
+    background: linear-gradient(
+        135deg, #ffe8ad, #d4af37
+    );
+    color: #800000;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.motrach-ticker-track {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    container-type: inline-size;
+}
+
+.motrach-ticker-text {
+    display: inline-block;
+    width: max-content;
+    color: #ffe4a6;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 10px 0;
+    animation: motrachScroll 40s linear infinite;
+}
+
+@keyframes motrachScroll {
+    from {
+        transform: translateX(100cqw);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.motrach-ticker:hover .motrach-ticker-text {
+    animation-play-state: paused;
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 768px) {
+    .motrach-ticker-label {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .motrach-ticker-text {
+        font-size: 13px;
+    }
+}
+
+/* HAN CHE CHUYEN DONG */
+
+@media (prefers-reduced-motion: reduce) {
+    .motrach-ticker-text {
+        animation: none;
+        width: auto;
+        white-space: normal;
+        padding: 10px;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -493,41 +576,29 @@
     </nav>
 </div>
 </div>
-<section class="hero">
-    <div class="hero-overlay">
-        <div class="hero-content">
+<!-- THANH CHU CHAY MO TRACH -->
+<div class="motrach-ticker">
 
-            <div class="badge" data-i18n="hero_badge">
-                KHÔNG GIAN DI SẢN SỐ
-            </div>
+    <div class="motrach-ticker-label">
+        ❖ THÔNG ĐIỆP
+    </div>
 
-            <h1 data-i18n="hero_title">DI SẢN MỘ TRẠCH</h1>
-
-            <h2 data-i18n="hero_subtitle">
-                Làng Tiến sĩ – Đất học – Đất văn hiến
-            </h2>
-
-            <p data-i18n="hero_description">
-                Khám phá lịch sử, văn hóa, con người và những di tích tiêu biểu của quê hương Mộ Trạch.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="pages/heritage.html"
-                   class="btn btn-light"
-                   data-i18n="hero_heritage">
-                    🏛️ Khám phá di tích
-                </a>
-
-                <a href="pages/map.html"
-                   class="btn btn-red"
-                   data-i18n="hero_map">
-                    🗺️ Bản đồ di sản
-                </a>
-            </div>
-
+    <div class="motrach-ticker-track">
+        <div class="motrach-ticker-text">
+            🌸 Mừng Xuân Đinh Mùi 2027
+            ✦ Kính chúc bà con, con em quê hương
+            Mộ Trạch gần xa một năm mới
+            An khang – Thịnh vượng – Vạn sự như ý
+            ✦ Chào mừng quý khách đến với
+            Không gian di sản số Mộ Trạch
+            ✦ Tự hào Làng Tiến sĩ – Đất học – Đất văn hiến
+            ✦ Gìn giữ di sản hôm nay –
+            Trao truyền giá trị mai sau 🌸
         </div>
     </div>
-</section>
+
+</div>
+<!-- KET THUC THANH CHU CHAY -->
 
 <!-- TIN TỨC MỚI NHẤT - V5.1.1 -->
 <section class="home-latest-news"
