@@ -413,11 +413,11 @@
 
 .explore-card .explore-more {
     display: block;
-    margin: auto auto 0;
+    margin: 10px auto 0;
     color: #800000;
     font-size: 14px;
     font-weight: 700;
-    padding-top: 12px;
+    padding-top: 0;
 }
 
 /* MAY TINH BANG */
@@ -525,6 +525,126 @@
 }
 
 </style>
+<style>
+/* LAM DEP LOGO DI SAN MO TRACH */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo > span[data-i18n="brand"] {
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    color: #800000 !important;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.logo .logo-icon {
+    font-size: 34px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+</style>
+
+<style>
+/* CAN CHINH 4 THE KHAM PHA MO TRACH */
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.explore-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.explore-card .explore-image {
+    width: 100%;
+    height: 260px;
+    flex: 0 0 260px;
+    overflow: hidden;
+}
+
+.explore-card .explore-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.explore-card .card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 18px;
+    box-sizing: border-box;
+}
+
+.explore-card .card-content h3 {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.explore-card .card-content p {
+    width: 100%;
+    min-height: 52px;
+    margin: 0 0 18px;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 19px;
+}
+
+
+.explore-card .explore-more {
+    margin-top: 10px;
+    padding-top: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+ padding-top: 0;
+}
+
+@media (max-width: 1000px) {
+    .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-card .explore-image {
+        height: 230px;
+        flex-basis: 230px;
+    }
+}
+</style>
+
 </head>
 
 <body>
@@ -841,7 +961,6 @@
     target="_blank"
     rel="noopener noreferrer"
 >
-```
 
             <div class="explore-image">
     <img src="images/lang-than-vu-hon.jpg"
