@@ -1,0 +1,587 @@
+
+/* =====================================
+   THU VIEN DI SAN SO MO TRACH
+===================================== */
+
+.tv-page {
+    margin: 0;
+    background: #faf6eb;
+    color: #655f55;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.tv-page * {
+    box-sizing: border-box;
+}
+
+.tv-page a {
+    text-decoration: none;
+}
+
+.tv-container {
+    width: min(1320px, 94%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tv-page h1,
+.tv-page h2,
+.tv-page h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: normal;
+}
+
+/* HEADER */
+
+.tv-header {
+    background: #800000;
+    border-bottom: 3px solid #d4af37;
+    padding: 18px 0;
+}
+
+.tv-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tv-logo {
+    color: #f5d78e;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.tv-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.tv-nav a {
+    color: #fff2d2;
+    font-weight: 700;
+}
+
+.tv-nav a:hover {
+    color: #d4af37;
+}
+
+/* DUONG DAN */
+
+.tv-breadcrumb {
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.tv-breadcrumb a {
+    color: #800000;
+    font-weight: 700;
+}
+
+/* BANNER */
+
+.tv-hero {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(
+        135deg, #570805, #970e0e
+    );
+    border-bottom: 4px solid #d4af37;
+    color: #fff2d2;
+}
+
+.tv-hero-icon {
+    font-size: 56px;
+}
+
+.tv-hero span {
+    color: #f5d78e;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tv-hero h1 {
+    color: #f5d78e;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.tv-hero p {
+    font-size: 19px;
+    margin-bottom: 0;
+}
+
+.tv-divider {
+    width: 110px;
+    height: 3px;
+    background: #d4af37;
+    margin: 18px auto;
+}
+
+.tv-page h2 {
+    color: #800000;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* GIOI THIEU */
+
+.tv-intro {
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.tv-intro p {
+    max-width: 950px;
+    margin: 12px auto;
+    font-size: 18px;
+}
+
+/* THONG KE */
+
+.tv-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 10px;
+    margin-bottom: 35px;
+}
+
+.tv-stat {
+    background: #800000;
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    padding: 22px 12px;
+    text-align: center;
+    color: #fff2d2;
+}
+
+.tv-stat strong {
+    display: block;
+    font-size: 38px;
+    line-height: 1.3;
+    color: #f5d78e;
+}
+
+.tv-stat span {
+    display: block;
+    font-size: 16px;
+}
+
+/* NHOM TU LIEU */
+
+.tv-categories {
+    padding: 5px 0 35px;
+}
+
+.tv-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tv-category,
+.tv-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 16px;
+    padding: 24px 18px;
+    box-shadow: 0 5px 18px rgba(80,30,0,0.06);
+    transition: transform 0.25s,
+                box-shadow 0.25s;
+}
+
+.tv-category:hover,
+.tv-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(128,0,0,0.1);
+}
+
+.tv-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #f5e8c9;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.tv-category h3,
+.tv-card h3 {
+    color: #800000;
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 8px 0 12px;
+}
+
+.tv-category p,
+.tv-card p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+
+.tv-category .tv-button {
+    margin-top: auto;
+}
+
+/* NUT BAM */
+
+.tv-button {
+    display: inline-block;
+    background: #800000;
+    color: #ffffff;
+    border: 0;
+    border-radius: 25px;
+    padding: 10px 22px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tv-button:hover {
+    background: #a51b10;
+}
+
+/* TRA CUU */
+
+.tv-directory {
+    padding: 10px 0 40px;
+    scroll-margin-top: 25px;
+}
+
+.tv-search {
+    display: grid;
+    grid-template-columns:
+        2fr 1fr 1fr auto;
+    gap: 12px;
+    margin: 25px 0 15px;
+}
+
+.tv-search input,
+.tv-search select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d8bc82;
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: #ffffff;
+    color: #333333;
+    font: inherit;
+}
+
+/* THE TAI LIEU */
+
+.tv-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.tv-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #f5e8c9;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.tv-cover-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 135px;
+    aspect-ratio: 16 / 9;
+    background: #f5e8c9;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    font-size: 54px;
+    margin-bottom: 15px;
+}
+
+.tv-tag {
+    display: inline-block;
+    background: #f5e8c9;
+    color: #800000;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tv-meta {
+    color: #947035;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tv-status {
+    color: #777777;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.tv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.tv-outline {
+    display: inline-block;
+    border: 1px solid #b99443;
+    border-radius: 25px;
+    color: #800000;
+    background: #ffffff;
+    padding: 9px 18px;
+    font-weight: 700;
+}
+
+.tv-outline:hover {
+    background: #f5e8c9;
+}
+
+.tv-card details {
+    width: 100%;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.tv-card summary {
+    cursor: pointer;
+    color: #800000;
+    font-weight: 700;
+}
+
+.tv-card details p {
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.tv-empty {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    text-align: center;
+    padding: 30px;
+}
+
+/* KET NOI VA DONG GOP */
+
+.tv-connect,
+.tv-contribute {
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    padding: 25px 20px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tv-connect-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tv-contribute p {
+    max-width: 850px;
+    margin: 15px auto;
+    font-size: 17px;
+}
+
+/* KHUNG DOC TAI LIEU */
+
+.tv-viewer {
+    width: min(1200px, 96vw);
+    max-width: 96vw;
+    max-height: 94dvh;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    background: #ffffff;
+    padding: 15px;
+    overflow: auto;
+}
+
+.tv-viewer::backdrop {
+    background: rgba(0,0,0,0.85);
+}
+
+.tv-viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tv-page .tv-viewer-header h2 {
+    font-size: 23px;
+    text-align: left;
+    margin: 0;
+}
+
+.tv-viewer-close {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #800000;
+    color: #ffffff;
+    border: 0;
+    border-radius: 50%;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#tvViewerContent iframe {
+    width: 100%;
+    height: 70vh;
+    border: 0;
+    background: #eeeeee;
+}
+
+#tvViewerContent img {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+.tv-viewer-actions {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.tv-footer {
+    background: #650b08;
+    color: #fff2d2;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.tv-footer h2,
+.tv-footer a {
+    color: #f5d78e;
+}
+
+.tv-page :focus-visible {
+    outline: 3px solid #b99443;
+    outline-offset: 3px;
+}
+
+/* MAY TINH BANG */
+
+@media (max-width: 1000px) {
+
+    .tv-category-grid,
+    .tv-grid,
+    .tv-search {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+
+    .tv-grid,
+    .tv-search {
+        grid-template-columns: 1fr;
+    }
+
+    .tv-category-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .tv-category {
+        padding: 15px 10px;
+    }
+
+    .tv-category h3 {
+        font-size: 18px;
+    }
+
+    .tv-category p {
+        font-size: 14px;
+    }
+
+    .tv-stats {
+        gap: 8px;
+    }
+
+    .tv-stat {
+        padding: 14px 5px;
+    }
+
+    .tv-stat strong {
+        font-size: 28px;
+    }
+
+    .tv-stat span {
+        font-size: 12px;
+    }
+
+    .tv-header-inner,
+    .tv-nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .tv-logo {
+        font-size: 20px;
+    }
+
+    .tv-hero {
+        padding: 35px 15px;
+    }
+
+    .tv-hero p,
+    .tv-intro p {
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tv-card,
+    .tv-category {
+        transition: none;
+    }
+
+    .tv-card:hover,
+    .tv-category:hover {
+        transform: none;
+    }
+
+}

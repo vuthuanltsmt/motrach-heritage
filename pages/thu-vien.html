@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Thư viện di sản số Mộ Trạch - kho sách, gia phả, văn bia, hình ảnh, video và bản đồ di sản.">
+
+    <title>Thư viện di sản số | Di sản Mộ Trạch</title>
+
+    <link rel="stylesheet" href="../css/thu-vien.css?v=1">
+
+    <script src="../js/thu-vien.js?v=1" defer></script>
+
+</head>
+
+<body class="tv-page">
+
+    <!-- HEADER -->
+
+    <header class="tv-header">
+
+        <div class="tv-container tv-header-inner">
+
+            <a href="../index.html" class="tv-logo">
+                🏛 DI SẢN MỘ TRẠCH
+            </a>
+
+            <nav class="tv-nav">
+
+                <a href="../index.html">Trang chủ</a>
+
+                <a href="heritage.html">Di tích</a>
+
+                <a href="danh-nhan.html">Danh nhân</a>
+
+                <a href="gia-pha.html">Gia phả</a>
+
+                <a href="van-hoa.html">Văn hóa</a>
+
+                <a href="map.html">Bản đồ</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- DUONG DAN -->
+
+        <div class="tv-container tv-breadcrumb">
+
+            <a href="../index.html">Trang chủ</a>
+
+            / Thư viện di sản số
+
+        </div>
+
+        <!-- BANNER -->
+
+        <section class="tv-hero">
+
+            <div class="tv-hero-icon">📚</div>
+
+            <span>KHO TRI THỨC QUÊ HƯƠNG</span>
+
+            <h1>THƯ VIỆN DI SẢN SỐ MỘ TRẠCH</h1>
+
+            <div class="tv-divider"></div>
+
+            <p>
+                Lưu giữ quá khứ – Kết nối hiện tại –
+                Trao truyền tương lai
+            </p>
+
+        </section>
+
+        <!-- GIOI THIEU -->
+
+        <section class="tv-container tv-intro">
+
+            <h2>Kho tri thức về di sản Mộ Trạch</h2>
+
+            <div class="tv-divider"></div>
+
+            <p>
+                Thư viện di sản số Mộ Trạch được xây dựng
+                nhằm sưu tầm, lưu trữ, giới thiệu và chia sẻ
+                những tư liệu có giá trị về lịch sử,
+                văn hóa, khoa bảng, dòng họ và truyền thống
+                của quê hương.
+            </p>
+
+            <p>
+                Đây là không gian học tập, nghiên cứu,
+                tìm hiểu cội nguồn và kết nối các thế hệ
+                con em Mộ Trạch ở khắp mọi miền.
+            </p>
+
+        </section>
+
+        <!-- THONG KE -->
+
+        <section class="tv-container tv-stats">
+
+            <div class="tv-stat">
+
+                <strong id="tvTotal">0</strong>
+
+                <span>Mục tư liệu</span>
+
+            </div>
+
+            <div class="tv-stat">
+
+                <strong id="tvGroupCount">0</strong>
+
+                <span>Nhóm tư liệu</span>
+
+            </div>
+
+            <div class="tv-stat">
+
+                <strong id="tvAvailable">0</strong>
+
+                <span>Có liên kết truy cập</span>
+
+            </div>
+
+        </section>
+
+        <!-- PHAN LOAI TU LIEU -->
+
+        <section class="tv-container tv-categories">
+
+            <h2>Khám phá kho tư liệu</h2>
+
+            <div class="tv-divider"></div>
+
+            <div id="tvCategories"
+                 class="tv-category-grid"></div>
+
+        </section>
+
+        <!-- TRA CUU -->
+
+        <section class="tv-container tv-directory"
+                 id="tvDirectory">
+
+            <h2>Tra cứu tư liệu di sản</h2>
+
+            <div class="tv-divider"></div>
+
+            <div class="tv-search">
+
+                <input type="search"
+                       id="tvSearch"
+                       aria-label="Tìm tư liệu"
+                       placeholder="Tìm tên tài liệu, tác giả, chủ đề...">
+
+                <select id="tvFilter"
+                        aria-label="Nhóm tư liệu">
+
+                    <option value="">Tất cả chủ đề</option>
+
+                </select>
+
+                <select id="tvType"
+                        aria-label="Định dạng tài liệu">
+
+                    <option value="">Mọi định dạng</option>
+
+                    <option value="pdf">PDF</option>
+
+                    <option value="image">Hình ảnh</option>
+
+                    <option value="video">Video</option>
+
+                    <option value="map">Bản đồ</option>
+
+                    <option value="web">Trang web</option>
+
+                </select>
+
+                <button type="button"
+                        class="tv-button"
+                        id="tvReset">
+
+                    Đặt lại
+
+                </button>
+
+            </div>
+
+            <p id="tvCount" aria-live="polite"></p>
+
+            <div class="tv-grid" id="tvList"></div>
+
+        </section>
+
+        <!-- KET NOI -->
+
+        <section class="tv-container tv-connect">
+
+            <h2>Kết nối kho di sản</h2>
+
+            <div class="tv-divider"></div>
+
+            <div class="tv-connect-links">
+
+                <a href="heritage.html" class="tv-button">
+                    🏛 Di tích
+                </a>
+
+                <a href="danh-nhan.html" class="tv-button">
+                    🎓 Danh nhân
+                </a>
+
+                <a href="gia-pha.html" class="tv-button">
+                    🌳 Gia phả
+                </a>
+
+                <a href="van-hoa.html" class="tv-button">
+                    🏮 Văn hóa – Lễ hội
+                </a>
+
+                <a href="map.html" class="tv-button">
+                    📍 Bản đồ di sản
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DONG GOP -->
+
+        <section class="tv-container tv-contribute">
+
+            <h2>Chung tay xây dựng thư viện di sản số</h2>
+
+            <p>
+                Trân trọng kính mời các nhà nghiên cứu,
+                các dòng họ, bà con và con em Mộ Trạch
+                đóng góp sách, gia phả, văn bia,
+                hình ảnh, video và các tài liệu
+                được phép công bố.
+            </p>
+
+            <p>
+                Mỗi tư liệu được gìn giữ hôm nay
+                là một phần ký ức quý giá
+                dành cho thế hệ mai sau.
+            </p>
+
+            <a href="lien-he.html" class="tv-button">
+
+                Đóng góp tư liệu →
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="tv-footer">
+
+        <h2>DI SẢN MỘ TRẠCH</h2>
+
+        <p>Làng Tiến sĩ – Đất học – Đất văn hiến</p>
+
+        <p>Gìn giữ di sản – Kết nối quê hương</p>
+
+        <a href="../index.html">← Trở về trang chủ</a>
+
+        <p>© Di sản Mộ Trạch</p>
+
+    </footer>
+
+    <!-- KHUNG DOC TAI LIEU -->
+
+    <dialog id="tvViewer"
+            class="tv-viewer"
+            aria-labelledby="tvViewerTitle">
+
+        <div class="tv-viewer-header">
+
+            <h2 id="tvViewerTitle">Xem tư liệu</h2>
+
+            <button type="button"
+                    id="tvViewerClose"
+                    class="tv-viewer-close"
+                    aria-label="Đóng tài liệu">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="tvViewerContent"></div>
+
+        <div class="tv-viewer-actions">
+
+            <a id="tvOpenOriginal"
+               class="tv-button"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Mở tài liệu trong tab mới ↗
+
+            </a>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>
