@@ -1,0 +1,523 @@
+
+/* =====================================
+   VAN HOA - LE HOI MO TRACH
+   VERSION 1.0
+===================================== */
+
+.vh-page {
+    margin: 0;
+    background: #faf6eb;
+    color: #655f55;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.vh-page * {
+    box-sizing: border-box;
+}
+
+.vh-page a {
+    text-decoration: none;
+}
+
+.vh-container {
+    width: min(1320px, 94%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.vh-page h1,
+.vh-page h2,
+.vh-page h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: normal;
+}
+
+/* HEADER */
+
+.vh-header {
+    background: #800000;
+    border-bottom: 3px solid #d4af37;
+    padding: 18px 0;
+}
+
+.vh-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.vh-logo {
+    color: #f5d78e;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.vh-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.vh-nav a {
+    color: #fff2d2;
+    font-weight: 700;
+}
+
+.vh-nav a:hover {
+    color: #d4af37;
+}
+
+/* DUONG DAN */
+
+.vh-breadcrumb {
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.vh-breadcrumb a {
+    color: #800000;
+    font-weight: 700;
+}
+
+/* BANNER */
+
+.vh-hero {
+    background: linear-gradient(
+        135deg, #570805, #970e0e
+    );
+    text-align: center;
+    color: #fff2d2;
+    padding: 50px 20px;
+    border-bottom: 4px solid #d4af37;
+}
+
+.vh-hero-icon {
+    font-size: 52px;
+}
+
+.vh-hero span {
+    color: #f5d78e;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.vh-hero h1 {
+    color: #f5d78e;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.3;
+    margin: 14px 0;
+}
+
+.vh-hero p {
+    font-size: 19px;
+    margin-bottom: 0;
+}
+
+.vh-divider {
+    width: 110px;
+    height: 3px;
+    background: #d4af37;
+    margin: 18px auto;
+}
+
+/* TIEU DE */
+
+.vh-page h2 {
+    color: #800000;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.4;
+    text-align: center;
+}
+
+.vh-intro {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.vh-intro p {
+    max-width: 950px;
+    margin: 12px auto;
+    font-size: 18px;
+}
+
+/* BO CUC CAC THE */
+
+.vh-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.vh-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 16px;
+    padding: 24px 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(80,30,0,0.07);
+    transition: transform 0.25s,
+                box-shadow 0.25s;
+}
+
+.vh-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(128,0,0,0.1);
+}
+
+.vh-card-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    background: #f5e8c9;
+    border-radius: 50%;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.vh-card h3 {
+    color: #800000;
+    font-size: 24px;
+    line-height: 1.4;
+    margin: 8px 0 12px;
+}
+
+.vh-card p {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+
+.vh-card .vh-button {
+    margin-top: auto;
+}
+
+/* NUT BAM */
+
+.vh-button {
+    display: inline-block;
+    background: #800000;
+    color: #ffffff;
+    border: 0;
+    border-radius: 25px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vh-button:hover {
+    background: #a51b10;
+}
+
+/* NHOM NOI DUNG */
+
+.vh-categories {
+    padding-bottom: 35px;
+}
+
+/* LE HOI TIEU BIEU */
+
+.vh-featured {
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    padding: 30px;
+    margin-top: 15px;
+    margin-bottom: 35px;
+}
+
+.vh-tag {
+    display: inline-block;
+    color: #800000;
+    background: #f5e8c9;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 5px 16px;
+}
+
+.vh-featured p {
+    font-size: 18px;
+    max-width: 950px;
+    margin: 15px auto;
+}
+
+.vh-festival-date {
+    color: #947035;
+    font-weight: 700;
+}
+
+.vh-festival-photo {
+    display: block;
+    width: 100%;
+    max-width: 950px;
+    max-height: 480px;
+    object-fit: contain;
+    background: #f5e8c9;
+    border-radius: 12px;
+    margin: 20px auto;
+}
+
+.vh-festival-placeholder {
+    padding: 35px 20px;
+    background: #faf6eb;
+    border: 1px dashed #d8bc82;
+    border-radius: 12px;
+    color: #947035;
+}
+
+/* LICH LE HOI */
+
+.vh-calendar {
+    background: #fffaf0;
+    padding: 30px 24px;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.vh-event-list {
+    display: grid;
+    gap: 14px;
+}
+
+.vh-event {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.vh-event-date {
+    min-width: 125px;
+    background: #800000;
+    color: #f5d78e;
+    font-weight: 700;
+    text-align: center;
+    padding: 16px 12px;
+    border-radius: 9px;
+}
+
+.vh-event-content h3 {
+    color: #800000;
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.vh-event-content p {
+    margin: 0;
+}
+
+.vh-note {
+    color: #655f55;
+    font-size: 14px;
+    text-align: center;
+    font-style: italic;
+}
+
+/* TRA CUU */
+
+.vh-directory {
+    padding: 10px 0 40px;
+    scroll-margin-top: 25px;
+}
+
+.vh-search {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    margin: 25px 0 15px;
+}
+
+.vh-search input,
+.vh-search select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d8bc82;
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: #ffffff;
+    color: #333333;
+    font: inherit;
+}
+
+/* CHI TIET */
+
+.vh-card details {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.vh-card summary {
+    display: inline-block;
+    background: #800000;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.vh-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.vh-card details[open] p {
+    text-align: left;
+    margin-top: 16px;
+}
+
+.vh-source {
+    border-top: 1px solid #d8bc82;
+    padding-top: 12px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.vh-source a {
+    color: #800000;
+    font-weight: 700;
+}
+
+.vh-empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* KET NOI */
+
+.vh-connect,
+.vh-contribute {
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    padding: 25px 20px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.vh-connect-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.vh-contribute p {
+    max-width: 850px;
+    margin: 15px auto 20px;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+.vh-footer {
+    background: #650b08;
+    color: #fff2d2;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.vh-footer h2,
+.vh-footer a {
+    color: #f5d78e;
+}
+
+/* HO TRO BAN PHIM */
+
+.vh-page a:focus-visible,
+.vh-page button:focus-visible,
+.vh-page summary:focus-visible,
+.vh-page input:focus-visible,
+.vh-page select:focus-visible {
+    outline: 3px solid #b99443;
+    outline-offset: 3px;
+}
+
+/* MAY TINH BANG */
+
+@media (max-width: 1000px) {
+    .vh-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+
+    .vh-grid,
+    .vh-search {
+        grid-template-columns: 1fr;
+    }
+
+    .vh-header-inner,
+    .vh-nav {
+        justify-content: center;
+    }
+
+    .vh-logo {
+        font-size: 20px;
+    }
+
+    .vh-nav {
+        gap: 14px;
+    }
+
+    .vh-hero {
+        padding: 35px 15px;
+    }
+
+    .vh-card,
+    .vh-featured,
+    .vh-calendar {
+        padding: 20px 15px;
+    }
+
+    .vh-event {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .vh-event-date {
+        width: 100%;
+    }
+
+    .vh-hero p,
+    .vh-intro p,
+    .vh-featured p {
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vh-card {
+        transition: none;
+    }
+
+    .vh-card:hover {
+        transform: none;
+    }
+}

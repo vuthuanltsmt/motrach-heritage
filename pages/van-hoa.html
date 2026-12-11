@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Khám phá văn hóa, lễ hội, tín ngưỡng, phong tục và truyền thống hiếu học làng Mộ Trạch.">
+
+    <title>Văn hóa – Lễ hội | Di sản Mộ Trạch</title>
+
+    <link rel="stylesheet" href="../css/van-hoa.css?v=1">
+
+    <script src="../js/van-hoa.js?v=1" defer></script>
+
+</head>
+
+<body class="vh-page">
+
+    <header class="vh-header">
+
+        <div class="vh-container vh-header-inner">
+
+            <a class="vh-logo" href="../index.html">
+                🏛 DI SẢN MỘ TRẠCH
+            </a>
+
+            <nav class="vh-nav">
+
+                <a href="../index.html">Trang chủ</a>
+
+                <a href="heritage.html">Di tích</a>
+
+                <a href="danh-nhan.html">Danh nhân</a>
+
+                <a href="gia-pha.html">Gia phả</a>
+
+                <a href="map.html">Bản đồ</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="vh-container vh-breadcrumb">
+
+            <a href="../index.html">Trang chủ</a>
+
+            / Văn hóa – Lễ hội
+
+        </div>
+
+        <!-- BANNER -->
+
+        <section class="vh-hero">
+
+            <div class="vh-hero-icon">🏮</div>
+
+            <span>DI SẢN VĂN HÓA MỘ TRẠCH</span>
+
+            <h1>VĂN HÓA – LỄ HỘI</h1>
+
+            <div class="vh-divider"></div>
+
+            <p>
+                Gìn giữ bản sắc – Lan tỏa giá trị –
+                Tiếp nối truyền thống
+            </p>
+
+        </section>
+
+        <!-- GIOI THIEU -->
+
+        <section class="vh-container vh-intro">
+
+            <h2>Khám phá văn hóa Mộ Trạch</h2>
+
+            <div class="vh-divider"></div>
+
+            <p>
+                Mộ Trạch không chỉ được biết đến
+                bởi truyền thống khoa bảng mà còn
+                là nơi lưu giữ những giá trị văn hóa,
+                tín ngưỡng và đạo lý uống nước nhớ nguồn.
+            </p>
+
+            <p>
+                Chuyên mục Văn hóa – Lễ hội góp phần
+                bảo tồn, giới thiệu và lan tỏa những
+                giá trị tốt đẹp của quê hương
+                đến các thế hệ hôm nay và mai sau.
+            </p>
+
+        </section>
+
+        <!-- SAU NHOM VAN HOA -->
+
+        <section class="vh-container vh-categories">
+
+            <div class="vh-grid" id="vhCategories"></div>
+
+        </section>
+
+        <!-- LE HOI TIEU BIEU -->
+
+        <section class="vh-container vh-featured">
+
+            <span class="vh-tag">DI SẢN TIÊU BIỂU</span>
+
+            <h2>Lễ hội truyền thống làng Mộ Trạch</h2>
+
+            <div class="vh-divider"></div>
+
+            <div id="vhFestivalPhoto"></div>
+
+            <p class="vh-festival-date">
+
+                🗓 Mùng 7 – 9 tháng Giêng âm lịch
+
+            </p>
+
+            <p>
+                Lễ hội là dịp tưởng nhớ công lao
+                Đức Thần Tổ Vũ Hồn, Thành hoàng
+                làng Mộ Trạch, đồng thời tôn vinh
+                truyền thống hiếu học và gắn kết
+                cộng đồng, dòng họ Vũ – Võ.
+            </p>
+
+            <a class="vh-button"
+               href="#vhDirectory"
+               id="vhFestivalMore">
+
+                Tìm hiểu lễ hội →
+
+            </a>
+
+        </section>
+
+        <!-- LICH LE HOI -->
+
+        <section class="vh-container vh-calendar">
+
+            <h2>Lịch lễ hội – Sự kiện truyền thống</h2>
+
+            <div class="vh-divider"></div>
+
+            <div id="vhEvents"
+                 class="vh-event-list"></div>
+
+            <p class="vh-note">
+
+                Lịch trên mang tính tham khảo theo
+                truyền thống. Chương trình cụ thể
+                được cập nhật theo thông báo chính thức
+                của Ban tổ chức.
+
+            </p>
+
+        </section>
+
+        <!-- TRA CUU TU LIEU -->
+
+        <section class="vh-container vh-directory"
+                 id="vhDirectory">
+
+            <h2>Tra cứu tư liệu văn hóa</h2>
+
+            <div class="vh-divider"></div>
+
+            <div class="vh-search">
+
+                <input type="search"
+                       id="vhSearch"
+                       aria-label="Tìm tư liệu"
+                       placeholder="Tìm lễ hội, phong tục, giai thoại...">
+
+                <select id="vhFilter"
+                        aria-label="Chọn chủ đề">
+
+                    <option value="">Tất cả chủ đề</option>
+
+                </select>
+
+                <button type="button"
+                        class="vh-button"
+                        id="vhReset">
+
+                    Đặt lại
+
+                </button>
+
+            </div>
+
+            <p id="vhCount" aria-live="polite"></p>
+
+            <div class="vh-grid" id="vhList"></div>
+
+        </section>
+
+        <!-- KET NOI DI SAN -->
+
+        <section class="vh-container vh-connect">
+
+            <h2>Khám phá di sản Mộ Trạch</h2>
+
+            <div class="vh-divider"></div>
+
+            <div class="vh-connect-links">
+
+                <a class="vh-button" href="heritage.html">
+                    🏛 Di tích
+                </a>
+
+                <a class="vh-button" href="danh-nhan.html">
+                    🎓 Danh nhân
+                </a>
+
+                <a class="vh-button" href="gia-pha.html">
+                    🌳 Dòng họ – Gia phả
+                </a>
+
+                <a class="vh-button" href="map.html">
+                    📍 Bản đồ di sản
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DONG GOP -->
+
+        <section class="vh-container vh-contribute">
+
+            <h2>Chung tay gìn giữ văn hóa quê hương</h2>
+
+            <p>
+                Trân trọng kính mời bà con và con em
+                Mộ Trạch đóng góp hình ảnh, video,
+                tài liệu lễ hội, phong tục và những
+                câu chuyện về quê hương.
+            </p>
+
+            <a href="lien-he.html" class="vh-button">
+
+                Đóng góp tư liệu →
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="vh-footer">
+
+        <h2>DI SẢN MỘ TRẠCH</h2>
+
+        <p>Làng Tiến sĩ – Đất học – Đất văn hiến</p>
+
+        <p>Gìn giữ di sản – Kết nối quê hương</p>
+
+        <a href="../index.html">← Trở về trang chủ</a>
+
+        <p>© Di sản Mộ Trạch</p>
+
+    </footer>
+
+</body>
+
+</html>
