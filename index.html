@@ -2,6 +2,7 @@
 <html lang="vi">
     <link rel="stylesheet" href="css/tet-village-footer.css">
 <head>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -643,8 +644,41 @@ font-weight: 700;
         flex-basis: 230px;
     }
 }
-</style>
 
+/* LOGO - THUONG HIEU DI SAN MO TRACH */
+.header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+
+.header .logo span[data-i18n="brand"] {
+    font-family: inherit !important;
+    font-size: 29px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase;
+    color: #fff2d2 !important;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+
+.header .logo .logo-icon {
+    font-size: 34px;
+}
+
+@media (max-width: 768px) {
+    .header .logo span[data-i18n="brand"] {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+    }
+}
+
+</style>
+<link rel="stylesheet" href="css/heritage-hub.css">
 </head>
 
 <body>
@@ -1000,6 +1034,224 @@ font-weight: 700;
     </div>
 
 </section>
+
+<!-- =====================================
+     KHONG GIAN DI SAN MO TRACH
+====================================== -->
+
+<section class="heritage-hub"
+         id="heritage-hub"
+         aria-labelledby="heritage-hub-title">
+
+    <div class="heritage-hub-inner">
+
+        <div class="heritage-hub-heading">
+
+            <div class="heritage-hub-kicker">
+                BẢO TỒN – QUẢNG BÁ – KẾT NỐI
+            </div>
+
+            <h2 id="heritage-hub-title">
+                Không gian di sản Mộ Trạch
+            </h2>
+
+            <div class="heritage-hub-divider"></div>
+
+            <p>
+                Gìn giữ giá trị truyền thống –
+                Kết nối các thế hệ –
+                Hướng tới tương lai.
+            </p>
+
+        </div>
+
+        <div class="heritage-hub-grid">
+
+            <!-- 1. DANH NHAN KHOA BANG -->
+
+            <article class="heritage-hub-card">
+
+                <div class="heritage-hub-icon"
+                     aria-hidden="true">🎓</div>
+
+                <h3>Danh nhân – Khoa bảng</h3>
+
+                <p>
+                    Tự hào truyền thống hiếu học
+                    của làng Tiến sĩ Mộ Trạch.
+                </p>
+
+                <details>
+                    <summary>Tìm hiểu thêm →</summary>
+
+                    <p>
+                        Tìm hiểu các vị Tiến sĩ,
+                        danh nhân và truyền thống
+                        khoa bảng của quê hương.
+                        Tư liệu đang được bổ sung.
+                    </p>
+
+                </details>
+
+            </article>
+
+            <!-- 2. DONG HO GIA PHA -->
+
+            <article class="heritage-hub-card">
+
+                <div class="heritage-hub-icon"
+                     aria-hidden="true">🌳</div>
+
+                <h3>Dòng họ – Gia phả</h3>
+
+                <p>
+                    Tìm về cội nguồn,
+                    gìn giữ truyền thống dòng họ.
+                </p>
+
+                <details>
+                    <summary>Tìm hiểu thêm →</summary>
+
+                    <p>
+                        Tiền Ngũ Chi, Hậu Ngũ Chi,
+                        Bát Phái và hệ thống
+                        nhà thờ họ Mộ Trạch.
+                        Tư liệu đang được bổ sung.
+                    </p>
+
+                </details>
+
+            </article>
+
+            <!-- 3. VAN HOA LE HOI -->
+
+            <article class="heritage-hub-card">
+
+                <div class="heritage-hub-icon"
+                     aria-hidden="true">🏮</div>
+
+                <h3>Văn hóa – Lễ hội</h3>
+
+                <p>
+                    Bảo tồn phong tục, lễ hội
+                    và bản sắc văn hóa quê hương.
+                </p>
+
+                <details>
+                    <summary>Tìm hiểu thêm →</summary>
+
+                    <p>
+                        Khám phá nét đẹp văn hóa,
+                        phong tục tập quán,
+                        sinh hoạt cộng đồng
+                        và lễ hội truyền thống.
+                    </p>
+
+                </details>
+
+            </article>
+
+            <!-- 4. THU VIEN DI SAN SO -->
+
+            <article class="heritage-hub-card">
+
+                <div class="heritage-hub-icon"
+                     aria-hidden="true">📚</div>
+
+                <h3>Thư viện di sản số</h3>
+
+                <p>
+                    Lưu giữ hình ảnh, video,
+                    sách và tư liệu lịch sử.
+                </p>
+
+                <details>
+                    <summary>Tìm hiểu thêm →</summary>
+
+                    <p>
+                        Khám phá các bài viết,
+                        hình ảnh và tư liệu
+                        về quê hương Mộ Trạch.
+                    </p>
+
+                    <a href="pages/bai-viet.html">
+                        Xem bài viết và tư liệu →
+                    </a>
+
+                </details>
+
+            </article>
+
+            <!-- 5. MO TRACH HOM NAY -->
+
+            <article class="heritage-hub-card">
+
+                <div class="heritage-hub-icon"
+                     aria-hidden="true">🗺️</div>
+
+                <h3>Mộ Trạch hôm nay</h3>
+
+                <p>
+                    Quy hoạch, giao thông,
+                    xây dựng và phát triển quê hương.
+                </p>
+
+                <details>
+                    <summary>Tìm hiểu thêm →</summary>
+
+                    <p>
+                        Theo dõi thông tin quy hoạch,
+                        phát triển kinh tế – xã hội,
+                        xây dựng quê hương Mộ Trạch
+                        và xã Đường An.
+                    </p>
+
+                    <a href="pages/bai-viet.html">
+                        Xem tin tức địa phương →
+                    </a>
+
+                </details>
+
+            </article>
+
+            <!-- 6. MO TRACH TRONG TOI -->
+
+            <article class="heritage-hub-card">
+
+                <div class="heritage-hub-icon"
+                     aria-hidden="true">🤝</div>
+
+                <h3>Mộ Trạch trong tôi</h3>
+
+                <p>
+                    Chia sẻ ký ức quê hương,
+                    kết nối con cháu gần xa.
+                </p>
+
+                <details>
+                    <summary>Tìm hiểu thêm →</summary>
+
+                    <p>
+                        Chung tay đóng góp hình ảnh,
+                        tư liệu và những câu chuyện
+                        ý nghĩa về quê hương.
+                    </p>
+
+                    <a href="pages/lien-he.html">
+                        Liên hệ đóng góp tư liệu →
+                    </a>
+
+                </details>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- KET THUC KHONG GIAN DI SAN MO TRACH -->
 
 
 <!-- ỦNG HỘ -->

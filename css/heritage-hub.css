@@ -1,0 +1,200 @@
+
+/* ==========================================
+   KHONG GIAN DI SAN MO TRACH
+   Heritage Hub - Version 1.0
+========================================== */
+
+.heritage-hub {
+    background: #faf6eb;
+    padding: 65px 24px;
+    box-sizing: border-box;
+}
+
+.heritage-hub-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* TIEU DE */
+
+.heritage-hub-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.heritage-hub-kicker {
+    color: #947035;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.heritage-hub-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 4vw, 38px);
+    color: #800000;
+    margin: 14px 0;
+}
+
+.heritage-hub-divider {
+    width: 130px;
+    height: 3px;
+    background: #c49b45;
+    margin: 18px auto;
+}
+
+.heritage-hub-heading p {
+    color: #655f55;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* BO CUC 6 CHUYEN MUC */
+
+.heritage-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* THE CHUYEN MUC */
+
+.heritage-hub-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 22px;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    background: #ffffff;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 5px 18px rgba(80, 30, 0, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.heritage-hub-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(80, 30, 0, 0.12);
+    border-color: #b99443;
+}
+
+/* BIEU TUONG */
+
+.heritage-hub-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #f5e8c9;
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+/* TIEU DE VA MO TA */
+
+.heritage-hub-card h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #800000;
+    margin: 0 0 12px;
+}
+
+.heritage-hub-card p {
+    color: #655f55;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+/* NUT TIM HIEU THEM */
+
+.heritage-hub-card details {
+    width: 100%;
+    margin-top: auto;
+}
+
+.heritage-hub-card summary {
+    display: inline-block;
+    cursor: pointer;
+    background: #f5e8c9;
+    border: 1px solid #d4af37;
+    border-radius: 24px;
+    padding: 10px 20px;
+    color: #800000;
+    font-weight: 700;
+    font-size: 16px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.heritage-hub-card summary:hover {
+    background: #800000;
+    color: #ffffff;
+}
+
+.heritage-hub-card details p {
+    margin: 18px 0 8px;
+}
+
+.heritage-hub-card a {
+    color: #800000;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.heritage-hub-card summary:focus-visible,
+.heritage-hub-card a:focus-visible {
+    outline: 3px solid #b58b40;
+    outline-offset: 4px;
+}
+
+/* GIAO DIEN MAY TINH BANG */
+
+@media (max-width: 1000px) {
+    .heritage-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* GIAO DIEN DIEN THOAI */
+
+@media (max-width: 600px) {
+    .heritage-hub {
+        padding: 40px 16px;
+    }
+
+    .heritage-hub-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .heritage-hub-card {
+        padding: 24px 18px;
+    }
+
+    .heritage-hub-card h3 {
+        font-size: 21px;
+    }
+
+    .heritage-hub-card p {
+        font-size: 16px;
+    }
+}
+
+/* HO TRO HAN CHE CHUYEN DONG */
+
+@media (prefers-reduced-motion: reduce) {
+    .heritage-hub-card {
+        transition: none;
+    }
+
+    .heritage-hub-card:hover {
+        transform: none;
+    }
+}
+
+/* KET THUC KHONG GIAN DI SAN MO TRACH */
