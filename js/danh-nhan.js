@@ -260,6 +260,34 @@ function createElement(tag, className, text) {
 
 /* TAO HO SO DANH NHAN */
 
+/* =====================================
+   LIEN KET DANH NHAN VOI NHA THO
+===================================== */
+
+const dnFamilyLinks = {
+
+    "Vũ Bạt Tụy": {
+        chi: "Hậu Ngũ Chi – Chi Nhị",
+        nhaTho: "Thế Khoa Đường"
+    },
+
+    "Vũ Duy Đoán": {
+        chi: "Hậu Ngũ Chi – Chi Nhị",
+        nhaTho: "Thế Khoa Đường"
+    },
+
+    "Vũ Duy Khuông": {
+        chi: "Hậu Ngũ Chi – Chi Nhị",
+        nhaTho: "Thế Khoa Đường"
+    },
+
+    "Vũ Hữu": {
+        chi: "Tiền Ngũ Chi – Chi Tam",
+        nhaTho: "Hiển Đức Đường"
+    }
+
+};
+
 function createCard(person) {
 
     const card = createElement("article", "dn-card");
@@ -324,6 +352,47 @@ function createCard(person) {
     );
 
     card.appendChild(details);
+
+/* HIEN THI LIEN KET GIA PHA */
+
+const family = dnFamilyLinks[person.ten];
+
+if (family) {
+
+    const familyBox =
+        document.createElement("div");
+
+    familyBox.className = "dn-family-box";
+
+    const heading = document.createElement("h4");
+
+    heading.textContent = "🌳 Dòng họ – Gia phả";
+
+    familyBox.appendChild(heading);
+
+    const branch = document.createElement("p");
+
+    branch.textContent = family.chi;
+
+    familyBox.appendChild(branch);
+
+    const link = document.createElement("a");
+
+    link.className = "dn-family-link";
+
+    link.textContent = family.nhaTho + " →";
+
+    link.href =
+        "gia-pha.html?q=" +
+        encodeURIComponent(family.nhaTho);
+
+    familyBox.appendChild(link);
+
+    card.appendChild(familyBox);
+
+}
+
+/* KET THUC LIEN KET GIA PHA */
 
     return card;
 }
@@ -442,3 +511,34 @@ document.querySelectorAll("[data-category]")
 renderDanhNhan();
 console.log("Tong so danh nhan:", danhNhan.length);
 renderDanhNhan();
+
+/* TIM KIEM DANH NHAN TU LIEN KET */
+
+(function () {
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const keyword = params.get("q");
+
+    const search = document.getElementById("dnSearch");
+
+    if (keyword && search) {
+
+        search.value = keyword;
+
+        search.dispatchEvent(
+            new Event("input", {
+                bubbles: true
+            })
+        );
+
+        search.scrollIntoView({
+            behavior: "auto",
+            block: "center"
+        });
+
+    }
+
+})();

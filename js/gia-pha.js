@@ -204,6 +204,24 @@ const gpImages = {
 
 };
 
+/* =====================================
+   DANH NHAN LIEN QUAN DEN NHA THO
+===================================== */
+
+const gpRelatedPeople = {
+
+    "Thế Khoa Đường": [
+        "Vũ Bạt Tụy",
+        "Vũ Duy Đoán",
+        "Vũ Duy Khuông"
+    ],
+
+    "Hiển Đức Đường": [
+        "Vũ Hữu"
+    ]
+
+};
+
 /* LAY THANH PHAN GIAO DIEN */
 
 /* =====================================
@@ -536,6 +554,48 @@ if (item.nhaTho) {
 }
 
 /* KET THUC LIEN KET BAN DO */
+
+/* HIEN THI DANH NHAN LIEN QUAN */
+
+const relatedPeople =
+    gpRelatedPeople[item.nhaTho] || [];
+
+if (relatedPeople.length > 0) {
+
+    const relatedBox = gpElement(
+        "div",
+        "gp-related-people"
+    );
+
+    relatedBox.appendChild(
+        gpElement(
+            "h4",
+            "gp-related-title",
+            "🎓 Danh nhân liên quan"
+        )
+    );
+
+    relatedPeople.forEach(name => {
+
+        const link = gpElement(
+            "a",
+            "gp-related-link",
+            name + " →"
+        );
+
+        link.href =
+            "danh-nhan.html?q=" +
+            encodeURIComponent(name);
+
+        relatedBox.appendChild(link);
+
+    });
+
+    card.appendChild(relatedBox);
+
+}
+
+/* KET THUC DANH NHAN LIEN QUAN */
 
     return card;
 
@@ -1042,3 +1102,36 @@ gpLightbox.addEventListener(
 
     }
 );
+
+/* TIM KIEM GIA PHA TU LIEN KET */
+
+(function () {
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const keyword = params.get("q");
+
+    if (keyword) {
+
+        gpSearch.value = keyword;
+
+        gpFilter.value = "";
+
+        gpRender();
+
+        const section = document.getElementById(
+            "danh-sach-gia-pha"
+        );
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: "auto",
+                block: "start"
+            });
+        }
+
+    }
+
+})();
