@@ -170,7 +170,11 @@ const khoaBangBoSung = [
     ["Vũ Trọng Trình", 1685, "Lê", "Tiến sĩ"],
     ["Nguyễn Thường Thịnh", 1703, "Lê", "Tiến sĩ"],
     ["Vũ Đình Ân", 1712, "Lê", "Tiến sĩ"],
-    ["Vũ Phương Đề", 1736, "Lê", "Tiến sĩ"]
+    
+["Vũ Huyên", 1712, "Lê", "Tiến sĩ – Trạng Cờ"],
+["Vũ Phương Đề", 1736, "Lê", "Tiến sĩ"],
+["Vũ Huy Đĩnh", 1754, "Lê", "Tiến sĩ"]
+
 
 ];
 
