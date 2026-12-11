@@ -139,6 +139,83 @@ const danhNhan = [
 ];
 
 
+/* =====================================
+   BO SUNG DU LIEU KHOA BANG - DOT 2
+===================================== */
+
+const nguonKhoaBang =
+    "https://voer.edu.vn/m/mo-trach/89bb937e";
+
+const khoaBangBoSung = [
+
+    ["Vũ Đức Lâm", 1448, "Lê", "Tiến sĩ"],
+    ["Vũ Ứng Khang", 1472, "Lê", "Hoàng giáp"],
+    ["Vũ Đôn", 1487, "Lê", "Hoàng giáp"],
+    ["Vũ Tụ", 1493, "Lê", "Hoàng giáp"],
+    ["Vũ Thuận Trinh", 1499, "Lê", "Hoàng giáp"],
+    ["Lê Tư", 1511, "Lê", "Hoàng giáp"],
+    ["Vũ Lân Chỉ", 1520, "Lê", "Tiến sĩ"],
+    ["Vũ Đường", 1565, "Mạc", "Tiến sĩ"],
+    ["Vũ Lương", 1643, "Lê", "Tiến sĩ"],
+    ["Vũ Trác Oánh", 1656, "Lê", "Tiến sĩ"],
+    ["Vũ Đăng Long", 1656, "Lê", "Tiến sĩ"],
+    ["Vũ Công Lượng", 1656, "Lê", "Tiến sĩ"],
+    ["Vũ Cầu Hối", 1659, "Lê", "Tiến sĩ"],
+    ["Vũ Bật Hài", 1659, "Lê", "Tiến sĩ"],
+    ["Vũ Công Đạo", 1659, "Lê", "Tiến sĩ"],
+    ["Lê Công Triều", 1659, "Lê", "Tiến sĩ"],
+    ["Vũ Công Bình", 1664, "Lê", "Tiến sĩ"],
+    ["Vũ Đình Lâm", 1670, "Lê", "Hoàng giáp"],
+    ["Vũ Đình Thiều", 1680, "Lê", "Tiến sĩ"],
+    ["Vũ Trọng Trình", 1685, "Lê", "Tiến sĩ"],
+    ["Nguyễn Thường Thịnh", 1703, "Lê", "Tiến sĩ"],
+    ["Vũ Đình Ân", 1712, "Lê", "Tiến sĩ"],
+    ["Vũ Phương Đề", 1736, "Lê", "Tiến sĩ"]
+
+];
+
+khoaBangBoSung.forEach(function (item) {
+
+    const [ten, namDo, thoiKy, hocVi] = item;
+
+    // Kiem tra trung lap ho so
+
+    if (danhNhan.some(person => person.ten === ten)) {
+        return;
+    }
+
+    danhNhan.push({
+
+        ten: ten,
+
+        thoiKy: thoiKy,
+
+        nhom: "tien-si",
+
+        namDo: namDo,
+
+        chucDanh: hocVi + " năm " + namDo,
+
+        moTa:
+            "Danh nhân khoa bảng Mộ Trạch thời " +
+            thoiKy + ".",
+
+        tieuSu:
+            "Theo danh sách khoa bảng tham khảo, " +
+            ten + " đỗ " + hocVi +
+            " năm " + namDo +
+            ". Tư liệu chi tiết về thân thế, " +
+            "sự nghiệp và công trạng đang được " +
+            "sưu tầm, đối chiếu và bổ sung.",
+
+        nguon: nguonKhoaBang
+
+    });
+
+});
+
+/* KET THUC BO SUNG DU LIEU DOT 2 */
+
 /* LAY CAC THANH PHAN GIAO DIEN */
 
 const dnSearch = document.getElementById("dnSearch");
@@ -358,4 +435,6 @@ document.querySelectorAll("[data-category]")
 
 /* KHOI TAO */
 
+renderDanhNhan();
+console.log("Tong so danh nhan:", danhNhan.length);
 renderDanhNhan();
