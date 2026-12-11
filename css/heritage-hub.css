@@ -198,3 +198,24 @@
 }
 
 /* KET THUC KHONG GIAN DI SAN MO TRACH */
+
+/* NUT LIEN KET TRANG CHUYEN MUC */
+
+.heritage-hub-card .heritage-hub-link {
+    display: inline-block;
+    margin-top: auto;
+    padding: 10px 20px;
+    background: #f5e8c9;
+    border: 1px solid #d4af37;
+    border-radius: 24px;
+    color: #800000;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.heritage-hub-card .heritage-hub-link:hover {
+    background: #800000;
+    color: #ffffff;
+}

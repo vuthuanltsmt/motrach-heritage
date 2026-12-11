@@ -1,0 +1,361 @@
+
+/* =====================================
+   DANH NHAN - KHOA BANG MO TRACH
+   Quan ly du lieu va tim kiem
+===================================== */
+
+"use strict";
+
+/* DU LIEU DANH NHAN */
+
+
+/* =====================================
+   DU LIEU DANH NHAN MO TRACH
+   Dot 1 - 12 ho so tieu bieu
+===================================== */
+
+const danhNhan = [
+
+    {
+        ten: "Vũ Hồn",
+        thoiKy: "Khác",
+        nhom: "danh-nhan",
+        chucDanh: "Đức Thủy tổ Vũ – Võ",
+        moTa: "Nhân vật gắn liền với lịch sử hình thành làng Mộ Trạch.",
+        tieuSu: "Theo thần tích và tộc phả họ Vũ, Vũ Hồn (804–853) là người có công khai lập vùng đất Khả Mộ, gắn với nguồn cội và truyền thống của làng Mộ Trạch. Ông được hậu thế tôn kính là Đức Thủy tổ.",
+        nguon: "https://haiphong.nssc.gov.vn/lang-tien-si-mo-trach/"
+    },
+
+    {
+        ten: "Vũ Nghiêu Tá",
+        thoiKy: "Trần",
+        nhom: "tien-si",
+        chucDanh: "Tiến sĩ khoa Giáp Thìn (1304)",
+        moTa: "Một trong những người mở đầu truyền thống khoa bảng Mộ Trạch.",
+        tieuSu: "Theo tư liệu giới thiệu lịch sử làng Mộ Trạch, ông cùng em trai Vũ Hán Bi đỗ đại khoa năm 1304, dưới thời vua Trần Anh Tông.",
+        nguon: "https://thanhnien.vn/tham-lang-co-co-nhieu-tien-si-nhat-viet-nam-185230627140640693.htm"
+    },
+
+    {
+        ten: "Vũ Hán Bi",
+        thoiKy: "Trần",
+        nhom: "tien-si",
+        chucDanh: "Tiến sĩ khoa Giáp Thìn (1304)",
+        moTa: "Danh nhân khoa bảng thời Trần.",
+        tieuSu: "Ông cùng anh trai Vũ Nghiêu Tá đỗ đại khoa năm 1304, là một trong những gương mặt tiêu biểu của truyền thống hiếu học buổi đầu tại Mộ Trạch.",
+        nguon: "https://thanhnien.vn/tham-lang-co-co-nhieu-tien-si-nhat-viet-nam-185230627140640693.htm"
+    },
+
+    {
+        ten: "Vũ Hữu",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Hoàng giáp năm 1463 – Trạng toán",
+        moTa: "Nhà toán học tiêu biểu của Đại Việt.",
+        tieuSu: "Vũ Hữu đỗ Hoàng giáp khoa Quý Mùi năm 1463. Ông nổi tiếng về tài năng toán học và là tác giả của Lập thành toán pháp, một công trình có giá trị trong lịch sử toán học Việt Nam.",
+        nguon: "https://haiphong.nssc.gov.vn/vu-huu/"
+    },
+
+    {
+        ten: "Vũ Quỳnh",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Hoàng giáp năm 1478",
+        moTa: "Danh nhân văn hóa và sử học thời Lê sơ.",
+        tieuSu: "Vũ Quỳnh đỗ Hoàng giáp năm 1478. Ông có đóng góp trong lĩnh vực sử học và văn học, gắn với việc hiệu đính tác phẩm Lĩnh Nam chích quái.",
+        nguon: "https://voer.edu.vn/m/mo-trach/89bb937e"
+    },
+
+    {
+        ten: "Vũ Cán",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Hoàng giáp năm 1502",
+        moTa: "Danh nhân khoa bảng và văn chương.",
+        tieuSu: "Vũ Cán đỗ Hoàng giáp năm 1502. Những tác phẩm gắn với tên tuổi ông gồm Tùng Hiên thi tập và Tùng Hiên văn tập.",
+        nguon: "https://voer.edu.vn/m/mo-trach/89bb937e"
+    },
+
+    {
+        ten: "Lê Nại",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Trạng nguyên khoa Ất Sửu (1505)",
+        moTa: "Vị Trạng nguyên tiêu biểu của làng Mộ Trạch.",
+        tieuSu: "Lê Nại đỗ Trạng nguyên năm 1505 dưới thời Lê sơ. Thành tích khoa cử của ông là một dấu ấn nổi bật trong lịch sử hiếu học của quê hương.",
+        nguon: "https://voer.edu.vn/m/mo-trach/89bb937e"
+    },
+
+    {
+        ten: "Lê Quang Bí",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Hoàng giáp năm 1526",
+        moTa: "Danh nhân khoa bảng của dòng họ Lê tại Mộ Trạch.",
+        tieuSu: "Lê Quang Bí đỗ Hoàng giáp năm 1526, là một trong những nhân vật góp phần làm phong phú truyền thống khoa bảng của làng.",
+        nguon: "https://voer.edu.vn/m/mo-trach/89bb937e"
+    },
+
+    {
+        ten: "Vũ Tĩnh",
+        thoiKy: "Mạc",
+        nhom: "tien-si",
+        chucDanh: "Tiến sĩ năm 1562",
+        moTa: "Danh nhân khoa bảng thời nhà Mạc.",
+        tieuSu: "Vũ Tĩnh được ghi nhận trong danh sách những người đỗ đại khoa của làng Mộ Trạch, với năm đỗ là 1562. Các tư liệu chi tiết về cuộc đời và sự nghiệp đang được bổ sung.",
+        nguon: "https://voer.edu.vn/m/mo-trach/89bb937e"
+    },
+
+    {
+        ten: "Vũ Bạt Tụy",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Đình nguyên Hoàng giáp năm 1634",
+        moTa: "Danh nhân tiêu biểu thời Lê trung hưng.",
+        tieuSu: "Vũ Bạt Tụy sinh năm 1602, đỗ Đình nguyên Hoàng giáp năm 1634. Ông là người mở đầu truyền thống ba đời liên tiếp đỗ Tiến sĩ của một chi họ Vũ tại Mộ Trạch.",
+        nguon: "https://baohaiphong.vn/mot-chi-ho-vu-lang-mo-trach-hai-duong-3-doi-lien-tiep-co-nguoi-do-tien-si-385105.html"
+    },
+
+    {
+        ten: "Vũ Duy Đoán",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Tiến sĩ năm 1664",
+        moTa: "Danh thần thời Lê trung hưng.",
+        tieuSu: "Vũ Duy Đoán là con trai trưởng của Vũ Bạt Tụy, đỗ Tiến sĩ khoa Giáp Thìn năm 1664. Ông từng giữ chức Thượng thư Bộ Công và được biết đến với khí tiết của một nhà nho.",
+        nguon: "https://baohaiphong.vn/mot-chi-ho-vu-lang-mo-trach-hai-duong-3-doi-lien-tiep-co-nguoi-do-tien-si-385105.html"
+    },
+
+    {
+        ten: "Vũ Duy Khuông",
+        thoiKy: "Lê",
+        nhom: "tien-si",
+        chucDanh: "Tiến sĩ năm 1670",
+        moTa: "Thế hệ thứ ba nối tiếp truyền thống khoa bảng.",
+        tieuSu: "Vũ Duy Khuông là cháu nội của Vũ Bạt Tụy, nối tiếp truyền thống đỗ đại khoa của ông và cha, góp phần tạo nên danh tiếng Thế Khoa Đường tại Mộ Trạch.",
+        nguon: "https://baohaiphong.vn/mot-chi-ho-vu-lang-mo-trach-hai-duong-3-doi-lien-tiep-co-nguoi-do-tien-si-385105.html"
+    }
+
+];
+
+
+/* LAY CAC THANH PHAN GIAO DIEN */
+
+const dnSearch = document.getElementById("dnSearch");
+const dnPeriod = document.getElementById("dnPeriod");
+const dnCategory = document.getElementById("dnCategory");
+const dnReset = document.getElementById("dnReset");
+const dnList = document.getElementById("dnList");
+const dnCount = document.getElementById("dnCount");
+
+/* CHUAN HOA TIENG VIET */
+
+function normalizeText(value) {
+    return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .trim();
+}
+
+/* TAO PHAN TU AN TOAN */
+
+function createElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+}
+
+/* TAO HO SO DANH NHAN */
+
+function createCard(person) {
+
+    const card = createElement("article", "dn-card");
+
+    card.appendChild(
+        createElement("div", "dn-card-icon", "📜")
+    );
+
+    card.appendChild(
+        createElement(
+            "span",
+            "dn-card-period",
+            person.thoiKy === "Khác"
+    ? "Thời kỳ khác"
+    : (person.thoiKy
+        ? "Thời " + person.thoiKy
+        : "Đang cập nhật")
+        )
+    );
+
+    card.appendChild(
+        createElement("h3", "", person.ten)
+    );
+
+    card.appendChild(
+        createElement(
+            "p",
+            "",
+            person.chucDanh || ""
+        )
+    );
+
+    card.appendChild(
+        createElement(
+            "p",
+            "",
+            person.moTa || "Tư liệu đang được cập nhật."
+        )
+    );
+
+    const details = createElement("details");
+
+    details.appendChild(
+        createElement("summary", "", "Xem tiểu sử →")
+    );
+
+    details.appendChild(
+        createElement(
+            "p",
+            "",
+            person.tieuSu || "Tư liệu đang được bổ sung."
+        )
+    );
+
+    details.appendChild(
+        createElement(
+            "p",
+            "dn-source",
+            "Nguồn tư liệu: " +
+            (person.nguon || "Đang xác minh")
+        )
+    );
+
+    card.appendChild(details);
+
+    return card;
+}
+
+/* HIEN THI DANH SACH */
+
+function renderDanhNhan() {
+
+    const keyword = normalizeText(dnSearch.value);
+    const period = dnPeriod.value;
+    const category = dnCategory.value;
+
+    const results = danhNhan.filter(person => {
+
+        const content = normalizeText([
+            person.ten,
+            person.chucDanh,
+            person.moTa,
+            person.tieuSu
+        ].join(" "));
+
+        const matchKeyword = content.includes(keyword);
+
+        const matchPeriod =
+            !period || person.thoiKy === period;
+
+        const matchCategory =
+            !category || person.nhom === category;
+
+        return matchKeyword &&
+               matchPeriod &&
+               matchCategory;
+    });
+
+    dnList.replaceChildren();
+
+    dnCount.textContent =
+        "Số hồ sơ hiển thị: " + results.length;
+
+    if (results.length === 0) {
+
+        const empty = createElement("div", "dn-empty");
+
+        empty.appendChild(
+            createElement("div", "dn-empty-icon", "📚")
+        );
+
+        empty.appendChild(
+            createElement(
+                "h3",
+                "",
+                danhNhan.length === 0
+                    ? "Kho tư liệu danh nhân Mộ Trạch"
+                    : "Không tìm thấy danh nhân phù hợp"
+            )
+        );
+
+        empty.appendChild(
+            createElement(
+                "p",
+                "",
+                danhNhan.length === 0
+                    ? "Tư liệu lịch sử đang được sưu tầm, đối chiếu và cập nhật."
+                    : "Vui lòng thử từ khóa hoặc bộ lọc khác."
+            )
+        );
+
+        dnList.appendChild(empty);
+
+        return;
+    }
+
+    results.forEach(person => {
+        dnList.appendChild(createCard(person));
+    });
+}
+
+/* SU KIEN TIM KIEM */
+
+dnSearch.addEventListener("input", renderDanhNhan);
+
+dnPeriod.addEventListener("change", renderDanhNhan);
+
+dnCategory.addEventListener("change", renderDanhNhan);
+
+/* DAT LAI BO LOC */
+
+dnReset.addEventListener("click", function () {
+
+    dnSearch.value = "";
+    dnPeriod.value = "";
+    dnCategory.value = "";
+
+    renderDanhNhan();
+
+    dnSearch.focus();
+});
+
+/* LIEN KET TU CAC CHUYEN MUC */
+
+document.querySelectorAll("[data-category]")
+    .forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            dnSearch.value = "";
+            dnPeriod.value = "";
+            dnCategory.value = link.dataset.category;
+
+            renderDanhNhan();
+        });
+    });
+
+/* KHOI TAO */
+
+renderDanhNhan();
