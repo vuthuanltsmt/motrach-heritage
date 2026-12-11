@@ -206,6 +206,70 @@ const gpImages = {
 
 /* LAY THANH PHAN GIAO DIEN */
 
+/* =====================================
+   VI TRI CAC NHA THO HO MO TRACH
+===================================== */
+ 
+/* =====================================
+   VI TRI CAC NHA THO HO MO TRACH
+   Nguon: Google My Maps - KMZ
+===================================== */
+
+const gpLocations = {
+
+    // TIEN NGU CHI
+
+    "Truy Viễn Đường": null,
+
+    "Đôn Hiếu Đường": null,
+
+    "Hiển Đức Đường": null,
+
+    "Lê Trạch Đường": null,
+
+
+    // HAU NGU CHI
+
+    "Vĩnh Viễn Đường": {
+        lat: 20.8646623,
+        lng: 106.1689843
+    },
+
+    "Thế Khoa Đường": {
+        lat: 20.8640726,
+        lng: 106.1708112
+    },
+
+    "Quang Chấn Đường": {
+        lat: 20.8652537,
+        lng: 106.1708328
+    },
+
+    "Vĩnh Bảo Đường": {
+        lat: 20.8650008,
+        lng: 106.1723639
+    },
+
+    "Nhuận Trạch Đường": {
+        lat: 20.8779354,
+        lng: 106.1708516
+    },
+
+
+    // BAT PHAI
+
+    "Trường Xuân Hiên": null,
+
+    "Diên Khánh": null,
+
+    "Tích Thiện Đường": null,
+
+    "Lân Trạch Đường": null,
+
+    "Phúc Khánh Đường": null
+
+};
+
 const gpSearch = document.getElementById("gpSearch");
 const gpFilter = document.getElementById("gpFilter");
 const gpReset = document.getElementById("gpReset");
@@ -413,6 +477,65 @@ details.appendChild(source);
 
 
     card.appendChild(details);
+
+/* =====================================
+   LIEN KET BAN DO NHA THO
+===================================== */
+
+if (item.nhaTho) {
+
+    const mapActions = gpElement(
+        "div",
+        "gp-map-actions"
+    );
+
+    // BAN DO DI SAN TONG THE
+
+    const mapLink = gpElement(
+        "a",
+        "gp-map-button",
+        "🗺️ Bản đồ di sản"
+    );
+
+    mapLink.href = "map.html";
+
+    mapActions.appendChild(mapLink);
+
+    // KIEM TRA TOA DO NHA THO
+
+    const location = gpLocations[item.nhaTho];
+
+    if (location && 
+        Number.isFinite(location.lat) &&
+        Number.isFinite(location.lng) &&
+        Math.abs(location.lat) <= 90 &&
+        Math.abs(location.lng) <= 180) {
+
+        const directionLink = gpElement(
+            "a",
+            "gp-map-button gp-direction-button",
+            "📍 Chỉ đường đến nhà thờ"
+        );
+
+        directionLink.href =
+            "https://www.google.com/maps/dir/?api=1&destination=" +
+            encodeURIComponent(
+                location.lat + "," + location.lng
+            );
+
+        directionLink.target = "_blank";
+
+        directionLink.rel = "noopener noreferrer";
+
+        mapActions.appendChild(directionLink);
+
+    }
+
+    card.appendChild(mapActions);
+
+}
+
+/* KET THUC LIEN KET BAN DO */
 
     return card;
 
