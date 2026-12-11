@@ -14,9 +14,9 @@
 
     <title>Dòng họ – Gia phả | Di sản Mộ Trạch</title>
 
-    <link rel="stylesheet" href="../css/gia-pha.css">
+   <link rel="stylesheet" href="../css/gia-pha.css?v=6">
 
-    <script src="../js/gia-pha.js" defer></script>
+   <script src="../js/gia-pha.js?v=6" defer></script>
 
 </head>
 
@@ -218,6 +218,51 @@
 
         </section>
 
+<!-- SO DO TUONG TAC DONG HO -->
+
+<section class="gp-container gp-tree-section">
+
+    <h2>Sơ đồ hệ thống chi – phái Mộ Trạch</h2>
+
+    <div class="gp-divider"></div>
+
+    <p class="gp-tree-intro">
+        Bấm vào từng chi, phái để tìm hiểu
+        thông tin khởi tổ và nhà thờ họ.
+    </p>
+
+    <div class="gp-tree-root">
+
+        <span>ĐỨC THỦY TỔ</span>
+
+        <h3>VŨ HỒN</h3>
+
+        <p>Cội nguồn dòng họ Vũ – Võ</p>
+
+    </div>
+
+    <div class="gp-tree-connector"></div>
+
+    <div class="gp-tree-grid" id="gpTree"></div>
+
+    <p class="gp-note">
+        Sơ đồ khái quát hệ thống chi, phái,
+        không thể hiện đầy đủ các thế hệ huyết thống.
+        Dữ liệu đang được tiếp tục đối chiếu.
+    </p>
+
+    <div class="gp-tree-actions">
+
+        <a href="danh-nhan.html" class="gp-button">
+            Khám phá Danh nhân – Khoa bảng →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- KET THUC SO DO TUONG TAC -->
+
         <!-- DANH SACH NHA THO -->
 
         <section class="gp-container gp-directory"
@@ -313,6 +358,78 @@
         <p>© Di sản Mộ Trạch</p>
 
     </footer>
+
+<!-- ==================================
+     ALBUM ANH NHA THO HO
+=================================== -->
+
+<dialog id="gpLightbox" class="gp-lightbox">
+
+    <div class="gp-lightbox-header">
+
+        <div>
+
+            <h2 id="gpLightboxTitle"></h2>
+
+            <p id="gpLightboxSubtitle"></p>
+
+        </div>
+
+        <button type="button"
+                id="gpLightboxClose"
+                class="gp-lightbox-close"
+                aria-label="Đóng album ảnh">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div class="gp-lightbox-stage">
+
+        <button type="button"
+                id="gpPrev"
+                class="gp-lightbox-nav"
+                aria-label="Ảnh trước">
+
+            ❮
+
+        </button>
+
+        <img id="gpLightboxImage"
+             alt="Ảnh tư liệu nhà thờ">
+
+        <button type="button"
+                id="gpNext"
+                class="gp-lightbox-nav"
+                aria-label="Ảnh tiếp theo">
+
+            ❯
+
+        </button>
+
+    </div>
+
+    <div id="gpLightboxCounter"
+         class="gp-lightbox-counter"
+         aria-live="polite">
+    </div>
+
+    <div id="gpThumbnails"
+         class="gp-thumbnails">
+    </div>
+
+    <p class="gp-lightbox-hint">
+
+        Sử dụng phím ← → để chuyển ảnh.
+        Nhấn ESC để đóng.
+
+    </p>
+
+</dialog>
+
+<!-- KET THUC ALBUM ANH -->
 
 </body>
 

@@ -500,3 +500,599 @@
     }
 
 }
+/* LIEN KET NGUON TU LIEU */
+
+.gp-source-link {
+    color: #800000;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.gp-source-link:hover {
+    color: #b99443;
+}
+
+/* =====================================
+   NANG CAP GIAO DIEN SO DO GIA PHA
+===================================== */
+
+.gp-page .gp-tree-section {
+    background: #fffaf0;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    padding: 30px 24px;
+    margin: 30px auto;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.gp-page .gp-tree-intro {
+    text-align: center;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+/* KHUNG DUC THUY TO */
+
+.gp-page .gp-tree-root {
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    background: linear-gradient(135deg, #650b08, #970e0e);
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    text-align: center;
+    color: #fff2d2;
+}
+
+.gp-page .gp-tree-root span {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    color: #f5d78e;
+}
+
+.gp-page .gp-tree-root h3 {
+    font-size: 32px;
+    color: #f5d78e;
+    margin: 8px 0;
+    letter-spacing: 0.5px;
+}
+
+.gp-page .gp-tree-root p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.gp-page .gp-tree-connector {
+    width: 2px;
+    height: 30px;
+    background: #b99443;
+    margin: 0 auto;
+}
+
+/* CHIA SO DO THANH BA COT */
+
+.gp-page .gp-tree-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.gp-page .gp-tree-column {
+    background: #f5e8c9;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 12px;
+}
+
+/* TIEU DE TUNG COT */
+
+.gp-page .gp-tree-heading {
+    background: #800000;
+    color: #f5d78e;
+    text-align: center;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 15px 10px;
+    margin: 0 0 12px;
+    letter-spacing: 0.3px;
+}
+
+/* CAC THE CHI PHAI */
+
+.gp-page .gp-tree-node {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 24px);
+    min-height: 85px;
+    margin: 10px auto;
+    padding: 14px 10px;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.gp-page .gp-tree-node:hover,
+.gp-page .gp-tree-node.active {
+    background: #efdfb8;
+    border-color: #b99443;
+    box-shadow: 0 3px 10px rgba(128, 0, 0, 0.1);
+}
+
+/* TEN CHI PHAI */
+
+.gp-page .gp-tree-name {
+    display: block;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #800000;
+    margin-bottom: 5px;
+    letter-spacing: normal;
+}
+
+/* TEN NHA THO */
+
+.gp-page .gp-tree-hall {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #947035;
+    letter-spacing: normal;
+}
+
+.gp-page .gp-tree-pending {
+    display: block;
+    color: #777777;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.gp-page .gp-tree-actions {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 700px) {
+
+    .gp-page .gp-tree-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gp-page .gp-tree-section {
+        padding: 20px 12px;
+    }
+
+    .gp-page .gp-tree-heading {
+        font-size: 20px;
+    }
+
+    .gp-page .gp-tree-root h3 {
+        font-size: 28px;
+    }
+
+}
+
+/* =====================================
+   HINH ANH THUC TE NHA THO HO
+===================================== */
+
+.gp-page .gp-card {
+
+    overflow: hidden;
+
+}
+
+/* ANH NHA THO */
+
+.gp-page .gp-card-photo {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    border-radius: 12px;
+
+    border: 1px solid #d8bc82;
+
+    margin-bottom: 16px;
+
+    background: #f5e8c9;
+
+}
+
+/* AN PHAN TU KHI CHUA CO ANH */
+
+.gp-page .gp-card [hidden] {
+
+    display: none !important;
+
+}
+
+/* THE CO HINH ANH */
+
+.gp-page .gp-card.gp-has-photo {
+
+    padding: 15px 15px 24px;
+
+}
+
+.gp-page .gp-card.gp-has-photo h3 {
+
+    font-size: 23px;
+
+    margin: 8px 0;
+
+}
+
+.gp-page .gp-card.gp-has-photo .gp-hall {
+
+    color: #947035;
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+/* HIEU UNG KHI DI CHUOT */
+
+.gp-page .gp-card-photo {
+
+    transition: filter 0.3s ease;
+
+}
+
+.gp-page .gp-card:hover .gp-card-photo {
+
+    filter: brightness(1.05);
+
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+
+    .gp-page .gp-card-photo {
+
+        aspect-ratio: 16 / 10;
+
+    }
+
+    .gp-page .gp-card.gp-has-photo h3 {
+
+        font-size: 22px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gp-page .gp-card-photo {
+
+        transition: none;
+
+    }
+
+}
+
+/* =====================================
+   ALBUM ANH - PHONG TO ANH NHA THO
+===================================== */
+
+/* ANH CO THE BAM */
+
+.gp-page .gp-card-photo {
+    cursor: zoom-in;
+}
+
+/* KHUNG ALBUM */
+
+.gp-lightbox {
+
+    width: min(1200px, 96vw);
+    max-width: 96vw;
+    max-height: 94dvh;
+
+    padding: 20px;
+
+    background: #181818;
+    color: #ffffff;
+
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+
+    overflow: auto;
+
+    box-shadow: 0 15px 60px
+        rgba(0, 0, 0, 0.6);
+
+}
+
+.gp-lightbox::backdrop {
+
+    background: rgba(0, 0, 0, 0.88);
+
+}
+
+/* TIEU DE ALBUM */
+
+.gp-lightbox-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 15px;
+
+}
+
+.gp-page .gp-lightbox-header h2 {
+
+    color: #f5d78e;
+    font-size: 26px;
+    line-height: 1.3;
+
+    text-align: left;
+
+    margin: 0 0 5px;
+
+}
+
+.gp-lightbox-header p {
+
+    color: #dddddd;
+    font-size: 16px;
+
+    margin: 0;
+
+}
+
+/* NUT DONG */
+
+.gp-lightbox-close {
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #777777;
+    border-radius: 50%;
+
+    background: #800000;
+    color: #ffffff;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+}
+
+/* KHUNG HIEN THI ANH */
+
+.gp-lightbox-stage {
+
+    display: grid;
+
+    grid-template-columns:
+        45px minmax(0, 1fr) 45px;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: #111111;
+
+    border-radius: 12px;
+
+    padding: 10px;
+
+}
+
+/* HIEN THI TOAN BO ANH GOC */
+
+#gpLightboxImage {
+
+    display: block;
+
+    width: 100%;
+
+    height: 58vh;
+
+    object-fit: contain;
+
+    border-radius: 6px;
+
+}
+
+/* NUT CHUYEN ANH */
+
+.gp-lightbox-nav {
+
+    width: 42px;
+    height: 50px;
+
+    border: 1px solid #947035;
+    border-radius: 10px;
+
+    background: #800000;
+
+    color: #ffffff;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+}
+
+.gp-lightbox-nav:hover,
+.gp-lightbox-close:hover {
+
+    background: #a51b10;
+
+}
+
+.gp-lightbox-nav:disabled {
+
+    opacity: 0.25;
+    cursor: default;
+
+}
+
+/* SO THU TU ANH */
+
+.gp-lightbox-counter {
+
+    color: #f5d78e;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    text-align: center;
+
+    margin: 12px 0;
+
+}
+
+/* DANH SACH ANH THU NHO */
+
+.gp-thumbnails {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.gp-thumb {
+
+    width: 100px;
+    height: 70px;
+
+    padding: 2px;
+
+    background: #333333;
+
+    border: 2px solid #666666;
+    border-radius: 7px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+}
+
+.gp-thumb img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+
+}
+
+.gp-thumb.active {
+
+    border-color: #d4af37;
+
+    box-shadow: 0 0 8px #d4af37;
+
+}
+
+.gp-lightbox-hint {
+
+    text-align: center;
+
+    color: #cccccc;
+
+    font-size: 13px;
+
+    margin-bottom: 0;
+
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+
+    .gp-lightbox {
+
+        padding: 10px;
+
+    }
+
+    .gp-page .gp-lightbox-header h2 {
+
+        font-size: 21px;
+
+    }
+
+    .gp-lightbox-header p {
+
+        font-size: 13px;
+
+    }
+
+    .gp-lightbox-stage {
+
+        grid-template-columns:
+            28px minmax(0, 1fr) 28px;
+
+        gap: 5px;
+
+        padding: 4px;
+
+    }
+
+    #gpLightboxImage {
+
+        height: 48vh;
+
+    }
+
+    .gp-lightbox-nav {
+
+        width: 28px;
+
+        height: 40px;
+
+        font-size: 18px;
+
+    }
+
+    .gp-thumb {
+
+        width: 70px;
+
+        height: 50px;
+
+    }
+
+}
