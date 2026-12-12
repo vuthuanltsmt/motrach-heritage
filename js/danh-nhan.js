@@ -20,9 +20,9 @@ const danhNhan = [
         ten: "Vũ Hồn",
         thoiKy: "Khác",
         nhom: "danh-nhan",
-        chucDanh: "Đức Thủy tổ Vũ – Võ",
+        chucDanh: "Đức Thần tổ Vũ – Võ",
         moTa: "Nhân vật gắn liền với lịch sử hình thành làng Mộ Trạch.",
-        tieuSu: "Theo thần tích và tộc phả họ Vũ, Vũ Hồn (804–853) là người có công khai lập vùng đất Khả Mộ, gắn với nguồn cội và truyền thống của làng Mộ Trạch. Ông được hậu thế tôn kính là Đức Thủy tổ.",
+        tieuSu: "Theo thần tích và tộc phả họ Vũ, Vũ Hồn (804–853) là người có công khai lập vùng đất Khả Mộ, gắn với nguồn cội và truyền thống của làng Mộ Trạch. Ông được hậu thế tôn kính là Đức Thần tổ.",
         nguon: "https://haiphong.nssc.gov.vn/lang-tien-si-mo-trach/"
     },
 
