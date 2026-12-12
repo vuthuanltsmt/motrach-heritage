@@ -1,0 +1,700 @@
+
+/* =====================================
+   MO TRACH TRONG TOI
+   VERSION 1.0
+===================================== */
+
+.tt-page {
+    margin: 0;
+    background: #faf6eb;
+    color: #655f55;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+.tt-page * {
+    box-sizing: border-box;
+}
+
+.tt-page a {
+    text-decoration: none;
+}
+
+.tt-container {
+    width: min(1320px, 94%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tt-center {
+    text-align: center;
+}
+
+/* HEADER */
+
+.tt-header {
+    background: #800000;
+    border-bottom: 3px solid #d4af37;
+    padding: 18px 0;
+}
+
+.tt-header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tt-logo {
+    color: #f5d78e;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.tt-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.tt-nav a {
+    color: #fff2d2;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tt-nav a:hover {
+    color: #d4af37;
+}
+
+/* DUONG DAN */
+
+.tt-breadcrumb {
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.tt-breadcrumb a {
+    color: #800000;
+    font-weight: 700;
+}
+
+/* BANNER */
+
+.tt-hero {
+    text-align: center;
+    padding: 55px 20px;
+    background: linear-gradient(
+        135deg, #570805, #970e0e
+    );
+    border-bottom: 4px solid #d4af37;
+    color: #fff2d2;
+}
+
+.tt-hero-icon {
+    font-size: 52px;
+}
+
+.tt-hero span {
+    color: #f5d78e;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tt-hero h1 {
+    color: #f5d78e;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.tt-hero p {
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 0;
+}
+
+.tt-divider {
+    width: 110px;
+    height: 3px;
+    background: #d4af37;
+    margin: 18px auto;
+}
+
+.tt-page h2 {
+    color: #800000;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* GIOI THIEU */
+
+.tt-intro {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.tt-intro p {
+    max-width: 950px;
+    margin: 16px auto;
+    font-size: 18px;
+}
+
+.tt-cover-image {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #f5e8c9;
+}
+
+.tt-placeholder {
+    padding: 40px 20px;
+    background: #fffaf0;
+    color: #947035;
+    border: 1px dashed #d8bc82;
+    border-radius: 14px;
+    text-align: center;
+}
+
+/* LOI NHAN */
+
+.tt-quote {
+    background: #f5e8c9;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    text-align: center;
+    padding: 25px 20px;
+    margin-bottom: 35px;
+}
+
+.tt-quote-icon {
+    color: #b99443;
+    font-size: 48px;
+    line-height: 1;
+}
+
+.tt-quote blockquote {
+    max-width: 850px;
+    margin: 12px auto;
+    color: #800000;
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-style: italic;
+}
+
+/* CAC NHOM NOI DUNG */
+
+.tt-category-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tt-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #d8bc82;
+    border-radius: 16px;
+    padding: 24px 16px;
+    box-shadow: 0 5px 18px rgba(80,30,0,.06);
+    transition: transform .25s;
+}
+
+.tt-category:hover,
+.tt-card:hover {
+    transform: translateY(-4px);
+}
+
+.tt-icon {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    background: #f5e8c9;
+    border-radius: 50%;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.tt-category h3 {
+    color: #800000;
+    font-size: 21px;
+    line-height: 1.4;
+    margin: 8px 0 12px;
+}
+
+.tt-category p {
+    margin: 0 0 15px;
+}
+
+.tt-category .tt-button {
+    margin-top: auto;
+}
+
+.tt-category-count {
+    color: #947035;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* NUT BAM */
+
+.tt-button {
+    display: inline-block;
+    background: #800000;
+    color: #fff;
+    border: 0;
+    border-radius: 25px;
+    padding: 10px 22px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tt-button:hover {
+    background: #a51b10;
+}
+
+.tt-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* THONG KE */
+
+.tt-stats {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.tt-stat {
+    background: #800000;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    text-align: center;
+    color: #fff2d2;
+    padding: 22px 10px;
+}
+
+.tt-stat strong {
+    display: block;
+    font-size: 38px;
+    line-height: 1.3;
+    color: #f5d78e;
+}
+
+/* ALBUM ANH */
+
+.tt-gallery-section {
+    margin-bottom: 35px;
+    padding: 25px 20px;
+    background: #fff;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    scroll-margin-top: 20px;
+}
+
+.tt-gallery {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tt-gallery-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: #fffaf0;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+    font: inherit;
+    color: #655f55;
+}
+
+.tt-gallery-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.tt-gallery-card span {
+    display: block;
+    padding: 12px;
+    color: #800000;
+    font-weight: 700;
+}
+
+/* TRA CUU */
+
+.tt-directory {
+    padding: 10px 0 40px;
+    scroll-margin-top: 20px;
+}
+
+.tt-search {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    margin: 25px 0 15px;
+}
+
+.tt-search input,
+.tt-search select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #d8bc82;
+    border-radius: 9px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+}
+
+/* THE BAI VIET */
+
+.tt-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tt-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #d8bc82;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(80,30,0,.06);
+    transition: transform .25s;
+}
+
+.tt-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.tt-card-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: #f5e8c9;
+    font-size: 52px;
+}
+
+.tt-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tt-tag {
+    color: #947035;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tt-card h3 {
+    color: #800000;
+    line-height: 1.4;
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.tt-author {
+    color: #947035;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.tt-card details {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.tt-card summary {
+    color: #800000;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tt-card details p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.tt-source {
+    border-top: 1px solid #eadfc9;
+    padding-top: 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+.tt-empty {
+    grid-column: 1 / -1;
+    padding: 30px 20px;
+    background: #fffaf0;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* PHAN TRANG */
+
+.tt-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0 10px;
+}
+
+.tt-page-btn {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #d8bc82;
+    border-radius: 8px;
+    background: #fff;
+    color: #800000;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tt-page-btn.active {
+    background: #800000;
+    color: #fff;
+}
+
+.tt-page-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* KET NOI VA DONG GOP */
+
+.tt-community,
+.tt-contribute {
+    background: #fff;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 35px;
+    scroll-margin-top: 20px;
+}
+
+.tt-community p,
+.tt-contribute p {
+    max-width: 900px;
+    margin: 16px auto;
+    font-size: 17px;
+}
+
+.tt-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tt-contribute-icon {
+    font-size: 48px;
+}
+
+.tt-contribute .tt-note {
+    font-size: 14px;
+    color: #777;
+    font-style: italic;
+}
+
+/* KHUNG XEM ANH */
+
+.tt-lightbox {
+    width: min(1100px, 96vw);
+    max-height: 94vh;
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    background: #fff;
+    padding: 16px;
+    overflow: auto;
+}
+
+.tt-lightbox::backdrop {
+    background: rgba(0,0,0,.88);
+}
+
+.tt-lightbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.tt-page .tt-lightbox-header h2 {
+    font-size: 21px;
+    text-align: left;
+    margin: 0;
+}
+
+.tt-close {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #800000;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#ttLightboxImage {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+#ttLightboxCaption {
+    text-align: center;
+}
+
+.tt-lightbox-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* FOOTER */
+
+.tt-footer {
+    text-align: center;
+    background: #650b08;
+    color: #fff2d2;
+    padding: 30px 20px;
+}
+
+.tt-footer h2,
+.tt-footer a {
+    color: #f5d78e;
+}
+
+.tt-page :focus-visible {
+    outline: 3px solid #b99443;
+    outline-offset: 3px;
+}
+
+/* MAY TINH BANG */
+
+@media (max-width: 1000px) {
+
+    .tt-category-grid,
+    .tt-grid,
+    .tt-gallery {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+
+    .tt-grid,
+    .tt-gallery,
+    .tt-search {
+        grid-template-columns: 1fr;
+    }
+
+    .tt-category-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .tt-category {
+        padding: 15px 10px;
+    }
+
+    .tt-category h3 {
+        font-size: 18px;
+    }
+
+    .tt-category p {
+        font-size: 14px;
+    }
+
+    .tt-header-inner,
+    .tt-nav {
+        justify-content: center;
+    }
+
+    .tt-logo {
+        font-size: 20px;
+    }
+
+    .tt-hero {
+        padding: 35px 15px;
+    }
+
+    .tt-intro p,
+    .tt-hero p {
+        font-size: 16px;
+    }
+
+    .tt-stats {
+        gap: 8px;
+    }
+
+    .tt-stat {
+        padding: 14px 5px;
+        font-size: 12px;
+    }
+
+    .tt-stat strong {
+        font-size: 28px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tt-category,
+    .tt-card {
+        transition: none;
+    }
+
+    .tt-category:hover,
+    .tt-card:hover {
+        transform: none;
+    }
+
+}

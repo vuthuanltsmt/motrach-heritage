@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Mộ Trạch trong tôi - nơi lưu giữ ký ức quê hương, hình ảnh, thơ ca, tản văn và kết nối những người con Mộ Trạch.">
+
+    <title>Mộ Trạch trong tôi | Di sản Mộ Trạch</title>
+
+    <link rel="stylesheet" href="../css/trong-toi.css?v=1">
+
+   <script src="../js/trong-toi.js?v=3" defer></script>
+
+</head>
+
+<body class="tt-page">
+
+    <!-- HEADER -->
+
+    <header class="tt-header">
+
+        <div class="tt-container tt-header-inner">
+
+            <a href="../index.html" class="tt-logo">
+                🏛 DI SẢN MỘ TRẠCH
+            </a>
+
+            <nav class="tt-nav">
+
+                <a href="../index.html">Trang chủ</a>
+
+                <a href="heritage.html">Di tích</a>
+
+                <a href="danh-nhan.html">Danh nhân</a>
+
+                <a href="gia-pha.html">Gia phả</a>
+
+                <a href="van-hoa.html">Văn hóa</a>
+
+                <a href="thu-vien.html">Thư viện</a>
+
+                <a href="hom-nay.html">Mộ Trạch hôm nay</a>
+
+                <a href="map.html">Bản đồ</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="tt-container tt-breadcrumb">
+
+            <a href="../index.html">Trang chủ</a>
+
+            / Mộ Trạch trong tôi
+
+        </div>
+
+        <!-- BANNER -->
+
+        <section class="tt-hero">
+
+            <div class="tt-hero-icon">❤️</div>
+
+            <span>NƠI LƯU GIỮ KÝ ỨC QUÊ HƯƠNG</span>
+
+            <h1>MỘ TRẠCH TRONG TÔI</h1>
+
+            <div class="tt-divider"></div>
+
+            <p>
+                Dẫu đi muôn phương – Vẫn nhớ về nguồn cội
+            </p>
+
+        </section>
+
+        <!-- GIOI THIEU -->
+
+        <section class="tt-container tt-intro">
+
+            <h2>Quê hương trong miền ký ức</h2>
+
+            <div class="tt-divider"></div>
+
+            <div id="ttCover"></div>
+
+            <p>
+                Có một miền quê luôn hiện hữu trong
+                trái tim mỗi người con Mộ Trạch.
+                Đó là những con đường làng thân thuộc,
+                mái đình cổ kính, tiếng nói quê hương
+                và những kỷ niệm tuổi thơ không thể phai mờ.
+            </p>
+
+            <p>
+                Mộ Trạch trong tôi là nơi lưu giữ
+                những câu chuyện, hình ảnh, lời thơ
+                và tình cảm của những người con
+                luôn hướng về nguồn cội.
+            </p>
+
+        </section>
+
+        <!-- LOI NHAN QUE HUONG -->
+
+        <section class="tt-container tt-quote">
+
+            <div class="tt-quote-icon">❝</div>
+
+            <blockquote>
+
+                Quê hương không chỉ là nơi ta sinh ra,
+                mà còn là nơi trái tim luôn tìm về.
+
+            </blockquote>
+
+        </section>
+
+        <!-- CAC NHOM NOI DUNG -->
+
+        <section class="tt-container tt-categories">
+
+            <h2>Những mảnh ghép ký ức</h2>
+
+            <div class="tt-divider"></div>
+
+            <div id="ttCategories"
+                 class="tt-category-grid"></div>
+
+        </section>
+
+        <!-- THONG KE -->
+
+        <section class="tt-container tt-stats">
+
+            <div class="tt-stat">
+
+                <strong id="ttTotal">0</strong>
+
+                <span>Bài viết và tư liệu</span>
+
+            </div>
+
+            <div class="tt-stat">
+
+                <strong id="ttPhotoCount">0</strong>
+
+                <span>Ảnh đã tải</span>
+
+            </div>
+
+            <div class="tt-stat">
+
+                <strong id="ttGroupCount">0</strong>
+
+                <span>Nhóm nội dung</span>
+
+            </div>
+
+        </section>
+
+        <!-- ALBUM ANH -->
+
+        <section class="tt-container tt-gallery-section"
+                 id="ttGallerySection">
+
+            <h2>Mộ Trạch qua những khung hình</h2>
+
+            <div class="tt-divider"></div>
+
+            <p class="tt-center">
+
+                Lưu giữ hình ảnh quê hương
+                qua các thời kỳ.
+
+            </p>
+
+            <div class="tt-gallery"
+                 id="ttGallery"></div>
+
+        </section>
+
+        <!-- TRA CUU BAI VIET -->
+
+        <section class="tt-container tt-directory"
+                 id="ttDirectory">
+
+            <h2>Câu chuyện và ký ức quê hương</h2>
+
+            <div class="tt-divider"></div>
+
+            <div class="tt-search">
+
+                <input type="search"
+                       id="ttSearch"
+                       aria-label="Tìm bài viết"
+                       placeholder="Tìm câu chuyện, tác giả, ký ức...">
+
+                <select id="ttFilter"
+                        aria-label="Chọn chủ đề">
+
+                    <option value="">
+                        Tất cả chủ đề
+                    </option>
+
+                </select>
+
+                <button type="button"
+                        id="ttReset"
+                        class="tt-button">
+
+                    Đặt lại
+
+                </button>
+
+            </div>
+
+            <p id="ttCount" aria-live="polite"></p>
+
+            <div id="ttList"
+                 class="tt-grid"></div>
+
+            <nav id="ttPagination"
+                 class="tt-pagination"
+                 aria-label="Phân trang bài viết"></nav>
+
+        </section>
+
+        <!-- KET NOI DONG HUONG -->
+
+        <section class="tt-container tt-community">
+
+            <h2>Kết nối những người con Mộ Trạch</h2>
+
+            <div class="tt-divider"></div>
+
+            <p>
+                Dù đang sinh sống và làm việc ở đâu,
+                mỗi người con Mộ Trạch đều có thể
+                góp phần gìn giữ truyền thống,
+                kết nối cộng đồng và xây dựng quê hương.
+            </p>
+
+            <div class="tt-links">
+
+                <a href="gia-pha.html" class="tt-button">
+                    🌳 Tìm về nguồn cội
+                </a>
+
+                <a href="hom-nay.html" class="tt-button">
+                    🏡 Quê hương hôm nay
+                </a>
+
+                <a href="thu-vien.html" class="tt-button">
+                    📚 Thư viện di sản
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DONG GOP TU LIEU -->
+
+        <section class="tt-container tt-contribute"
+                 id="ttContribute">
+
+            <div class="tt-contribute-icon">✍️</div>
+
+            <h2>Hãy kể câu chuyện Mộ Trạch của bạn</h2>
+
+            <div class="tt-divider"></div>
+
+            <p>
+                Trân trọng kính mời bà con và con em
+                Mộ Trạch đóng góp những câu chuyện,
+                bài thơ, tản văn, hình ảnh xưa và nay
+                cùng những ký ức quý giá về quê hương.
+            </p>
+
+            <p>
+                Tư liệu cần ghi rõ tác giả, nguồn gốc
+                và sự đồng ý công bố của người sở hữu.
+            </p>
+
+            <a href="../index.html"
+               class="tt-button">
+
+                Về trang chủ để kết nối cộng đồng →
+
+            </a>
+
+            <p class="tt-note">
+
+                Chức năng gửi bài trực tuyến
+                đang được hoàn thiện.
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="tt-footer">
+
+        <h2>DI SẢN MỘ TRẠCH</h2>
+
+        <p>Làng Tiến sĩ – Đất học – Đất văn hiến</p>
+
+        <p>Gìn giữ ký ức – Kết nối quê hương</p>
+
+        <a href="../index.html">← Trở về trang chủ</a>
+
+        <p>© Di sản Mộ Trạch</p>
+
+    </footer>
+
+    <!-- KHUNG XEM ANH -->
+
+    <dialog id="ttLightbox"
+            class="tt-lightbox"
+            aria-labelledby="ttLightboxTitle">
+
+        <div class="tt-lightbox-header">
+
+            <h2 id="ttLightboxTitle">Ảnh tư liệu</h2>
+
+            <button type="button"
+                    id="ttLightboxClose"
+                    class="tt-close"
+                    aria-label="Đóng ảnh">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <img id="ttLightboxImage" alt="">
+
+        <p id="ttLightboxCaption"></p>
+
+        <div class="tt-lightbox-controls">
+
+            <button type="button"
+                    id="ttPrev"
+                    class="tt-button">
+
+                ❮ Ảnh trước
+
+            </button>
+
+            <span id="ttPhotoIndex"></span>
+
+            <button type="button"
+                    id="ttNext"
+                    class="tt-button">
+
+                Ảnh sau ❯
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>
