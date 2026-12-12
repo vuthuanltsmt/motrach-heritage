@@ -14,6 +14,9 @@ const titleInput =
 const slugInput =
     document.getElementById("slug");
 
+const categoryInput =
+    document.getElementById("category");
+
 const excerptInput =
     document.getElementById("excerpt");
 
@@ -969,6 +972,13 @@ async function loadExistingPost() {
         slugInput.value =
             data.slug || "";
 
+categoryInput.value =
+    data.category || "tin-tuc";
+
+if (!categoryInput.value) {
+    categoryInput.value = "tin-tuc";
+}
+
         excerptInput.value =
             data.excerpt || "";
 
@@ -1328,6 +1338,9 @@ async function savePost(status) {
 
             slug:
                 slug,
+
+category:
+    categoryInput.value || "tin-tuc",
 
             excerpt:
                 excerpt || null,

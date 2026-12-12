@@ -1,0 +1,569 @@
+
+/* =====================================
+   MO TRACH HOM NAY
+   VERSION 1.0
+===================================== */
+
+.hn-page {
+    margin: 0;
+    background: #faf6eb;
+    color: #655f55;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.hn-page * {
+    box-sizing: border-box;
+}
+
+.hn-page a {
+    text-decoration: none;
+}
+
+.hn-container {
+    width: min(1320px, 94%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* HEADER */
+
+.hn-header {
+    background: #800000;
+    border-bottom: 3px solid #d4af37;
+    padding: 18px 0;
+}
+
+.hn-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.hn-logo {
+    color: #f5d78e;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.hn-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.hn-nav a {
+    color: #fff2d2;
+    font-weight: 700;
+}
+
+.hn-nav a:hover {
+    color: #d4af37;
+}
+
+/* DUONG DAN */
+
+.hn-breadcrumb {
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.hn-breadcrumb a {
+    color: #800000;
+    font-weight: 700;
+}
+
+/* BANNER */
+
+.hn-hero {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(
+        135deg, #570805, #970e0e
+    );
+    color: #fff2d2;
+    border-bottom: 4px solid #d4af37;
+}
+
+.hn-hero-icon {
+    font-size: 55px;
+}
+
+.hn-hero span {
+    color: #f5d78e;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hn-hero h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    color: #f5d78e;
+    line-height: 1.3;
+    margin: 15px 0;
+}
+
+.hn-hero p {
+    font-size: 19px;
+    margin-bottom: 0;
+}
+
+.hn-divider {
+    width: 110px;
+    height: 3px;
+    background: #d4af37;
+    margin: 18px auto;
+}
+
+.hn-page h2 {
+    color: #800000;
+    font-size: clamp(25px, 3vw, 34px);
+    text-align: center;
+}
+
+/* GIOI THIEU */
+
+.hn-intro {
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.hn-intro p {
+    max-width: 950px;
+    margin: 12px auto;
+    font-size: 18px;
+}
+
+/* ANH QUE HUONG */
+
+.hn-feature {
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hn-cover-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #f5e8c9;
+}
+
+.hn-placeholder {
+    padding: 35px 20px;
+    background: #faf6eb;
+    border: 1px dashed #d8bc82;
+    border-radius: 12px;
+    color: #947035;
+}
+
+/* CHU DE */
+
+.hn-categories {
+    padding-bottom: 35px;
+}
+
+.hn-category-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.hn-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 16px;
+    padding: 24px 16px;
+    box-shadow: 0 5px 18px rgba(80,30,0,0.06);
+    transition: transform 0.25s;
+}
+
+.hn-category:hover,
+.hn-card:hover {
+    transform: translateY(-4px);
+}
+
+.hn-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #f5e8c9;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hn-category h3 {
+    color: #800000;
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 8px 0 12px;
+}
+
+.hn-category p {
+    margin: 0 0 15px;
+}
+
+.hn-category .hn-button {
+    margin-top: auto;
+}
+
+/* NUT BAM */
+
+.hn-button {
+    display: inline-block;
+    border: 0;
+    background: #800000;
+    color: #ffffff;
+    border-radius: 25px;
+    padding: 10px 22px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hn-button:hover {
+    background: #a51b10;
+}
+
+/* TIM KIEM */
+
+.hn-news {
+    padding: 10px 0 40px;
+    scroll-margin-top: 25px;
+}
+
+.hn-search {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    margin: 25px 0 15px;
+}
+
+.hn-search input,
+.hn-search select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d8bc82;
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: #ffffff;
+    color: #333333;
+    font: inherit;
+}
+
+/* THE BAI VIET */
+
+.hn-news-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.hn-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(80,30,0,0.06);
+    transition: transform 0.25s;
+}
+
+.hn-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.hn-card-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: #f5e8c9;
+    font-size: 52px;
+}
+
+.hn-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.hn-tag {
+    color: #947035;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.hn-card h3 {
+    color: #800000;
+    font-size: 23px;
+    line-height: 1.4;
+    margin: 10px 0;
+}
+
+.hn-date {
+    color: #777777;
+    font-size: 13px;
+}
+
+.hn-card details {
+    margin-top: auto;
+}
+
+.hn-card summary {
+    color: #800000;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hn-card details p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.hn-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 12px;
+    padding: 35px 20px;
+}
+
+/* KET NOI */
+
+.hn-connect,
+.hn-contribute {
+    padding: 25px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #d8bc82;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.hn-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.hn-contribute p {
+    max-width: 900px;
+    margin: 15px auto;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+.hn-footer {
+    padding: 30px 20px;
+    text-align: center;
+    color: #fff2d2;
+    background: #650b08;
+}
+
+.hn-footer h2,
+.hn-footer a {
+    color: #f5d78e;
+}
+
+.hn-page :focus-visible {
+    outline: 3px solid #b99443;
+    outline-offset: 3px;
+}
+
+/* MAY TINH BANG */
+
+@media (max-width: 1000px) {
+
+    .hn-category-grid,
+    .hn-news-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+
+    .hn-news-grid,
+    .hn-search {
+        grid-template-columns: 1fr;
+    }
+
+    .hn-category-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hn-category {
+        padding: 15px 10px;
+    }
+
+    .hn-category h3 {
+        font-size: 18px;
+    }
+
+    .hn-category p {
+        font-size: 14px;
+    }
+
+    .hn-header-inner,
+    .hn-nav {
+        justify-content: center;
+    }
+
+    .hn-logo {
+        font-size: 20px;
+    }
+
+    .hn-hero {
+        padding: 35px 15px;
+    }
+
+    .hn-hero p,
+    .hn-intro p {
+        font-size: 16px;
+    }
+
+    .hn-feature {
+        padding: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hn-category,
+    .hn-card {
+        transition: none;
+    }
+
+    .hn-category:hover,
+    .hn-card:hover {
+        transform: none;
+    }
+
+}
+
+/* =====================================
+   PHAN TRANG TIN TUC
+===================================== */
+
+.hn-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0 15px;
+}
+
+.hn-page-btn {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #d8bc82;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #800000;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hn-page-btn:hover:not(:disabled) {
+    background: #f5e8c9;
+}
+
+.hn-page-btn.active {
+    background: #800000;
+    color: #ffffff;
+    border-color: #800000;
+}
+
+.hn-page-btn.active:hover {
+    background: #800000;
+    color: #ffffff;
+}
+
+.hn-page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .hn-page-btn {
+        min-width: 36px;
+        height: 38px;
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+}
+
+/* =====================================
+   THONG KE BAI VIET THEO DANH MUC
+===================================== */
+
+.hn-category-count {
+    width: 100%;
+    padding: 10px 0 16px;
+    margin: auto 0 12px;
+    border-top: 1px solid #eadfc9;
+    text-align: center;
+}
+
+.hn-category-count strong {
+    display: block;
+    color: #800000;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hn-category-count span {
+    display: block;
+    color: #947035;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.hn-category .hn-button {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+
+    .hn-category-count strong {
+        font-size: 26px;
+    }
+
+}
