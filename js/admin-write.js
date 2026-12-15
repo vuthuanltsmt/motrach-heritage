@@ -402,6 +402,101 @@ async function removeStoredFile(
 
 
 /* =====================================================
+   V5.1.4 - TỐI ƯU ẢNH ĐẠI DIỆN TRƯỚC KHI UPLOAD
+   Không thay đổi ảnh gallery, audio, video hoặc dữ liệu cũ.
+===================================================== */
+
+async function isAnimatedOrInvalidPng(file) {
+    // APNG phải giữ nguyên để không làm mất các khung hình.
+    const view = new DataView(await file.arrayBuffer());
+    if (view.byteLength < 8 ||
+        view.getUint32(0) !== 0x89504e47 ||
+        view.getUint32(4) !== 0x0d0a1a0a) return true;
+
+    for (let offset = 8; offset + 12 <= view.byteLength;) {
+        const length = view.getUint32(offset);
+        const type = view.getUint32(offset + 4);
+        if (length > view.byteLength - offset - 12) return true;
+        if (type === 0x6163544c) return true; // acTL
+        if (type === 0x49444154) return false; // IDAT
+        offset += 12 + length;
+    }
+    return true;
+}
+
+async function optimizeCoverImage(file) {
+    const targetBytes = 180 * 1024;
+    const maxSide = 1200;
+
+    // Chỉ xử lý JPEG/PNG tĩnh; giữ nguyên ảnh nhỏ và định dạng khác.
+    if (!file || file.size <= targetBytes ||
+        !["image/jpeg", "image/png"].includes(file.type)) {
+        return file;
+    }
+
+    let url;
+    let canvas;
+    try {
+        if (file.type === "image/png" && await isAnimatedOrInvalidPng(file)) {
+            return file;
+        }
+        url = URL.createObjectURL(file);
+        const image = new Image();
+        await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = reject;
+            image.src = url;
+        });
+
+        const width = image.naturalWidth;
+        const height = image.naturalHeight;
+        if (!width || !height) return file;
+
+        const scale = Math.min(1, maxSide / Math.max(width, height));
+        canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        const context = canvas.getContext("2d");
+        if (!context) return file;
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        let best = null;
+        for (const quality of [0.88, 0.82, 0.76]) {
+            const blob = await new Promise(resolve =>
+                canvas.toBlob(resolve, "image/webp", quality)
+            );
+            // Một số trình duyệt có thể trả PNG thay vì WebP.
+            if (!blob || blob.type !== "image/webp") return file;
+            if (!best || blob.size < best.size) best = blob;
+            if (blob.size <= targetBytes) break;
+        }
+
+        // Không tăng dung lượng; mục tiêu 180 KiB là mềm.
+        if (!best || best.size >= file.size) return file;
+
+        const name = file.name.replace(/\.[^.]+$/, "") + ".webp";
+        const optimized = new File([best], name, {
+            type: "image/webp",
+            lastModified: file.lastModified
+        });
+        console.info("V5.1.4 - Ảnh đại diện:",
+            Math.round(file.size / 1024) + " KiB → " +
+            Math.round(optimized.size / 1024) + " KiB");
+        return optimized;
+    } catch (error) {
+        console.warn("Không thể nén ảnh, sử dụng ảnh gốc:", error);
+        return file;
+    } finally {
+        if (url) URL.revokeObjectURL(url);
+        if (canvas) {
+            canvas.width = 0;
+            canvas.height = 0;
+        }
+    }
+}
+
+
+/* =====================================================
    UPLOAD 1 FILE
 ===================================================== */
 
@@ -415,6 +510,11 @@ async function uploadFile(
         return null;
     }
 
+    // V5.1.4: only newly selected cover images.
+    if (bucket === "post-images" && folder === "covers") {
+        showMessage("Đang tối ưu và tải ảnh đại diện...", "success");
+        file = await optimizeCoverImage(file);
+    }
 
     const safeFileName =
         sanitizeFileName(
