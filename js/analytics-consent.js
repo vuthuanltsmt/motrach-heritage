@@ -1,4 +1,3 @@
-
 // Google Analytics consent - Di san Mo Trach
 (function () {
     const KEY = 'motrach-ga-consent';
@@ -23,7 +22,7 @@
 
     const panel = document.createElement('section');
     panel.id = 'motrachConsent';
-    panel.setAttribute('aria-label', 'Quyen rieng tu');
+    panel.setAttribute('aria-label', 'Quyền riêng tư');
 
     panel.style.cssText = `
         position:fixed;
@@ -52,8 +51,8 @@
         để thống kê truy cập, phân tích mức độ tương tác
         và cải thiện trải nghiệm. Dữ liệu thống kê
         được gửi tới Google khi bạn đồng ý.</p>
-        <button id="motrachAccept">Đồng ý</button>
-        <button id="motrachReject">Từ chối</button>
+        <button type="button" id="motrachAccept">Đồng ý</button>
+        <button type="button" id="motrachReject">Từ chối</button>
     `;
 
     document.body.appendChild(panel);
@@ -72,6 +71,7 @@
     });
 
     const settings = document.createElement('button');
+    settings.type = 'button';
     settings.textContent = 'Quyền riêng tư';
     settings.style.cssText = `
         position:fixed;
@@ -92,32 +92,25 @@
         saveConsent(value);
         panel.hidden = true;
 
-        window['ga-disable-' + GA_ID] =
-            value !== 'granted';
+        const granted = value === 'granted';
+        window['ga-disable-' + GA_ID] = !granted;
 
-        if (value === 'granted') {
-            if (typeof window.initGoogleAnalytics === 'function') {
-                window.initGoogleAnalytics();
-            }
-        } else {
-            if (typeof window.gtag === 'function') {
-                window.gtag('consent', 'update', {
-                    analytics_storage: 'denied',
-                    ad_storage: 'denied',
-                    ad_user_data: 'denied',
-                    ad_personalization: 'denied'
-                });
-            }
+        if (window.__motrachGAInitialized &&
+                typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+                analytics_storage: granted ? 'granted' : 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied'
+            });
+        } else if (granted &&
+                typeof window.initGoogleAnalytics === 'function') {
+            window.initGoogleAnalytics();
         }
     }
 
     document.getElementById('motrachAccept').onclick = function () {
         applyConsent('granted');
-        if (typeof window.gtag === 'function') {
-            window.gtag('consent', 'update', {
-                analytics_storage: 'granted'
-            });
-        }
     };
 
     document.getElementById('motrachReject').onclick = function () {
@@ -131,5 +124,7 @@
     const saved = readConsent();
     if (saved === 'granted' || saved === 'denied') {
         applyConsent(saved);
+    } else {
+        window['ga-disable-' + GA_ID] = true;
     }
 })();
