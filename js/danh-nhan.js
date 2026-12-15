@@ -354,6 +354,12 @@ function createCard(person) {
 
     card.appendChild(details);
 
+    const profileLink = createElement("a", "dn-profile-link", "Hồ sơ chi tiết →");
+    profileLink.href = dnProfileHref(person);
+    profileLink.setAttribute("aria-label", "Hồ sơ chi tiết: " + person.ten);
+    card.appendChild(profileLink);
+
+
 /* HIEN THI LIEN KET GIA PHA */
 
 const family = dnFamilyLinks[person.ten];
@@ -485,6 +491,8 @@ function renderDanhNhan() {
     });
 }
 
+// V5.2.2 – initialize directory controls only on the directory page.
+if (dnSearch && dnPeriod && dnCategory && dnReset && dnList && dnCount) {
 /* SU KIEN TIM KIEM */
 
 dnSearch.addEventListener("input", renderDanhNhan);
@@ -558,6 +566,8 @@ dnRenderOverview();
     }
 
 })();
+
+}
 
 /* V5.2.1 – Thống kê từ dữ liệu hiện có, không thêm dữ kiện lịch sử. */
 function dnExamYear(person) {
@@ -647,3 +657,155 @@ function dnRenderOverview() {
     get("dnTimelineMoreLabel").textContent = "Xem " + Math.max(0,years.size-6) + " mốc tiếp theo";
     overview.hidden = false;
 }
+
+
+/* V5.2.2 – Shared-data profile pages. */
+function dnProfileId(person) {
+    return normalizeText(person.ten).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function dnProfileHref(person) {
+    return "danh-nhan-chi-tiet.html?id=" + encodeURIComponent(dnProfileId(person));
+}
+function dnProfilePeriod(person) {
+    return person.thoiKy === "Khác" ? "Thời kỳ khác" : person.thoiKy ? "Thời " + person.thoiKy : "Chưa có dữ liệu";
+}
+function dnProfileSetMeta(selector, value) {
+    const element = document.querySelector(selector);
+    if (element) element.setAttribute("content", value);
+}
+function dnProfileSection(heading) {
+    const section = createElement("section","dn-profile-panel");
+    section.append(createElement("h2","",heading));
+    return section;
+}
+function dnProfileSource(value) {
+    const section = dnProfileSection("Nguồn tư liệu");
+    const raw = String(value || "").trim();
+    let link = null;
+    try {
+        const url = new URL(raw);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            link = createElement("a","dn-profile-source",raw);
+            link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer";
+        }
+    } catch { /* text source or missing URL */ }
+    section.append(createElement("p","","Nguồn đang ghi trong hồ sơ:"));
+    section.append(link || createElement("p","",raw || "Đang xác minh."));
+    section.append(createElement("p","dn-profile-note","Nguồn và nội dung cần tiếp tục được đối chiếu khi sử dụng cho nghiên cứu."));
+    return section;
+}
+function dnProfileRender() {
+    const host = document.getElementById("dnProfile");
+    if (!host) return;
+    const id = new URLSearchParams(window.location.search).get("id");
+    const matches = danhNhan.filter(person => dnProfileId(person) === id);
+    const person = matches.length === 1 ? matches[0] : null;
+    host.replaceChildren();
+
+    if (!person) {
+        document.title = "Không tìm thấy hồ sơ – Di sản Mộ Trạch";
+        dnProfileSetMeta('meta[name="robots"]',"noindex, follow");
+        const error = createElement("section","dn-profile-panel dn-profile-error");
+        error.append(createElement("h1","","Không tìm thấy hồ sơ"));
+        error.append(createElement("p","","Đường dẫn không hợp lệ hoặc hồ sơ đang được cập nhật."));
+        const back = createElement("a","dn-profile-btn","← Trở về danh sách");
+        back.href = "danh-nhan.html";
+        error.append(back); host.append(error); return;
+    }
+
+    const canonical = new URL(dnProfileHref(person), "https://disanmotrach.com.vn/pages/").href;
+    const title = person.ten + " – Danh nhân Mộ Trạch";
+    const description = [person.chucDanh,person.moTa].filter(Boolean).join(". ");
+    document.title = title;
+    dnProfileSetMeta('meta[name="description"]',description);
+    dnProfileSetMeta('meta[property="og:title"]',title);
+    dnProfileSetMeta('meta[property="og:description"]',description);
+    const link = document.createElement("link");
+    link.rel = "canonical"; link.href = canonical; document.head.append(link);
+    const crumb = document.getElementById("dnProfileCrumb");
+    if (crumb) crumb.textContent = " / " + person.ten;
+
+    // Heading and summary, without fabricated portrait.
+    const hero = createElement("section","dn-profile-hero");
+    const icon = createElement("div","dn-profile-emblem","📜"); icon.setAttribute("aria-hidden","true");
+    const copy = createElement("div");
+    copy.append(createElement("p","dn-profile-period",dnProfilePeriod(person)));
+    copy.append(createElement("h1","",person.ten));
+    if (person.chucDanh) copy.append(createElement("p","dn-profile-degree",person.chucDanh));
+    if (person.moTa) copy.append(createElement("p","dn-profile-lead",person.moTa));
+    hero.append(icon,copy);
+    host.append(hero);
+
+    const facts = createElement("dl","dn-profile-facts");
+    const family = dnFamilyLinks[person.ten];
+    const year = dnExamYear(person);
+    const pairs = [["Thời kỳ",dnProfilePeriod(person)],["Nhóm hồ sơ",person.nhom === "tien-si" ? "Khoa bảng" : "Danh nhân lịch sử"]];
+    if (year !== null) pairs.push(["Năm đỗ (theo hồ sơ)",String(year)]);
+    if (family) pairs.push(["Chi, phái",family.chi]);
+    pairs.forEach(([label,value]) => {
+        const pair = createElement("div");
+        pair.append(createElement("dt","",label), createElement("dd","",value));
+        facts.append(pair);
+    });
+    host.append(facts);
+
+    const columns = createElement("div","dn-profile-columns");
+    const body = createElement("div","dn-profile-content");
+    const bio = dnProfileSection("Tiểu sử và sự nghiệp");
+    bio.append(createElement("p","",person.tieuSu || "Tư liệu đang được bổ sung."));
+    body.append(bio,dnProfileSource(person.nguon));
+
+    const side = createElement("aside","dn-profile-sidebar");
+    const familySection = dnProfileSection("Dòng họ – Gia phả");
+    if (family) {
+        familySection.append(createElement("p","",family.chi));
+        const fl = createElement("a","dn-profile-btn",family.nhaTho + " →");
+        fl.href = "gia-pha.html?q=" + encodeURIComponent(family.nhaTho);
+        familySection.append(fl);
+        const related = danhNhan.filter(p => p !== person && dnFamilyLinks[p.ten]?.nhaTho === family.nhaTho);
+        if (related.length) {
+            familySection.append(createElement("h3","","Hồ sơ có cùng liên kết nhà thờ"));
+            const list = createElement("ul","dn-profile-related");
+            related.forEach(p => {
+                const li = createElement("li"), a = createElement("a","",p.ten);
+                a.href = dnProfileHref(p); li.append(a); list.append(li);
+            });
+            familySection.append(list);
+        }
+    } else {
+        familySection.append(createElement("p","","Hồ sơ này chưa có liên kết gia phả được thiết lập."));
+        const fl = createElement("a","dn-profile-btn","Tra cứu gia phả →"); fl.href = "gia-pha.html"; familySection.append(fl);
+    }
+    side.append(familySection);
+    const resources = dnProfileSection("Khám phá tư liệu");
+    const links = [["Di tích Mộ Trạch","heritage.html"],["Thư viện di sản số","thu-vien.html"],["Đóng góp hoặc đính chính tư liệu","lien-he.html"]];
+    const resourcesList = createElement("ul","dn-profile-related");
+    links.forEach(([label,href]) => {
+        const li = createElement("li"), a = createElement("a","",label);
+        a.href = href; li.append(a); resourcesList.append(li);
+    });
+    resources.append(resourcesList,createElement("p","dn-profile-note","Đây là các chuyên mục tra cứu chung; không khẳng định di tích trực tiếp gắn với danh nhân."));
+    side.append(resources);
+    columns.append(body,side); host.append(columns);
+
+    const share = dnProfileSection("Chia sẻ hồ sơ");
+    const field = createElement("input","dn-profile-url");
+    field.type = "url"; field.readOnly = true; field.value = canonical; field.setAttribute("aria-label","Đường dẫn hồ sơ");
+    const button = createElement("button","dn-profile-btn","Sao chép đường dẫn"); button.type = "button";
+    const status = createElement("p","dn-profile-note"); status.setAttribute("role","status");
+    button.addEventListener("click",async () => {
+        try {
+            await navigator.clipboard.writeText(canonical);
+            status.textContent = "Đã sao chép đường dẫn.";
+        } catch {
+            field.focus(); field.select();
+            status.textContent = "Hãy nhấn Ctrl+C để sao chép đường dẫn đã chọn.";
+        }
+    });
+    const row = createElement("div","dn-profile-share-row");
+    row.append(field,button); share.append(row,status); host.append(share);
+    const back = createElement("a","dn-profile-link","← Quay lại danh sách danh nhân");
+    back.href = "danh-nhan.html"; host.append(back);
+}
+
+dnProfileRender();
