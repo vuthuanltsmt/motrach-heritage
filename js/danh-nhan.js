@@ -228,6 +228,7 @@ const dnCategory = document.getElementById("dnCategory");
 const dnReset = document.getElementById("dnReset");
 const dnList = document.getElementById("dnList");
 const dnCount = document.getElementById("dnCount");
+const dnSort = document.getElementById("dnSort");
 
 /* CHUAN HOA TIENG VIET */
 
@@ -427,6 +428,20 @@ function renderDanhNhan() {
                matchCategory;
     });
 
+    // V5.2.1 – sort the filtered copy; do not reorder the source data.
+    const sortMode = dnSort ? dnSort.value : "default";
+    if (sortMode === "year-asc" || sortMode === "year-desc") {
+        results.sort((a, b) => {
+            const ya = dnExamYear(a), yb = dnExamYear(b);
+            if (ya === null && yb === null) return 0;
+            if (ya === null) return 1;
+            if (yb === null) return -1;
+            return sortMode === "year-asc" ? ya - yb : yb - ya;
+        });
+    } else if (sortMode === "name") {
+        results.sort((a, b) => a.ten.localeCompare(b.ten, "vi"));
+    }
+
     dnList.replaceChildren();
 
     dnCount.textContent =
@@ -477,6 +492,7 @@ dnSearch.addEventListener("input", renderDanhNhan);
 dnPeriod.addEventListener("change", renderDanhNhan);
 
 dnCategory.addEventListener("change", renderDanhNhan);
+if (dnSort) dnSort.addEventListener("change", renderDanhNhan);
 
 /* DAT LAI BO LOC */
 
@@ -485,6 +501,7 @@ dnReset.addEventListener("click", function () {
     dnSearch.value = "";
     dnPeriod.value = "";
     dnCategory.value = "";
+    if (dnSort) dnSort.value = "default";
 
     renderDanhNhan();
 
@@ -509,8 +526,7 @@ document.querySelectorAll("[data-category]")
 /* KHOI TAO */
 
 renderDanhNhan();
-console.log("Tong so danh nhan:", danhNhan.length);
-renderDanhNhan();
+dnRenderOverview();
 
 /* TIM KIEM DANH NHAN TU LIEN KET */
 
@@ -542,3 +558,92 @@ renderDanhNhan();
     }
 
 })();
+
+/* V5.2.1 – Thống kê từ dữ liệu hiện có, không thêm dữ kiện lịch sử. */
+function dnExamYear(person) {
+    if (person.nhom !== "tien-si") return null;
+    if (Number.isInteger(person.namDo) && person.namDo >= 1000 && person.namDo <= 9999) return person.namDo;
+    // Only use an unambiguous four-digit year in the existing degree field.
+    const matches = String(person.chucDanh || "").match(/\b\d{4}\b/g) || [];
+    return matches.length === 1 ? Number(matches[0]) : null;
+}
+
+function dnRevealPerson(person) {
+    dnSearch.value = person.ten;
+    dnPeriod.value = "";
+    dnCategory.value = "";
+    renderDanhNhan();
+    const card = Array.from(dnList.children).find(el => el.querySelector("h3")?.textContent === person.ten);
+    if (card) {
+        const details = card.querySelector("details");
+        if (details) details.open = true;
+        card.tabIndex = -1;
+        card.focus({preventScroll:true});
+        card.scrollIntoView({behavior:"auto",block:"start"});
+    }
+}
+
+function dnRenderOverview() {
+    const overview = document.getElementById("dnOverview");
+    if (!overview) return; // compatible with the earlier HTML
+    const get = id => document.getElementById(id);
+    const ids = ["dnTotalProfiles","dnTotalScholars","dnTotalDated","dnPeriodChart","dnTimelineRange","dnTimeline","dnTimelineMore","dnTimelineMoreLabel","dnTimelineRest"];
+    if (ids.some(id => !get(id))) return;
+    const scholars = danhNhan.filter(p => p.nhom === "tien-si");
+    const dated = scholars.map(p => ({person:p, year:dnExamYear(p)}))
+        .filter(item => item.year !== null).sort((a,b) => a.year - b.year);
+    get("dnTotalProfiles").textContent = String(danhNhan.length);
+    get("dnTotalScholars").textContent = String(scholars.length);
+    get("dnTotalDated").textContent = String(dated.length);
+
+    const periods = Array.from(dnPeriod.options).filter(o => o.value)
+        .map(o => ({value:o.value,label:o.textContent,count:danhNhan.filter(p => p.thoiKy === o.value).length}));
+    const chart = get("dnPeriodChart");
+    chart.replaceChildren();
+    periods.forEach(period => {
+        const button = createElement("button","dn-period-button");
+        button.type = "button";
+        button.disabled = period.count === 0;
+        const label = createElement("span","dn-period-label");
+        label.append(createElement("span","",period.label),createElement("span","",String(period.count)));
+        const track = createElement("span","dn-period-track");
+        track.setAttribute("aria-hidden","true");
+        const fill = createElement("span","dn-period-fill");
+        fill.style.width = (danhNhan.length ? period.count / danhNhan.length * 100 : 0) + "%";
+        track.append(fill);
+        button.append(label,track);
+        button.addEventListener("click",() => {
+            dnSearch.value = ""; dnPeriod.value = period.value; dnCategory.value = "";
+            renderDanhNhan(); dnPeriod.focus();
+            document.getElementById("danh-sach")?.scrollIntoView({behavior:"auto",block:"start"});
+        });
+        chart.append(button);
+    });
+
+    const years = new Map();
+    dated.forEach(({year,person}) => {
+        if (!years.has(year)) years.set(year,[]);
+        years.get(year).push(person);
+    });
+    get("dnTimelineRange").textContent = dated.length
+        ? "Các năm ghi trong hồ sơ: " + dated[0].year + "–" + dated[dated.length-1].year
+        : "Chưa có hồ sơ ghi năm đỗ.";
+    const primary = get("dnTimeline"), rest = get("dnTimelineRest");
+    primary.replaceChildren(); rest.replaceChildren();
+    Array.from(years.entries()).forEach(([year,people],index) => {
+        const item = createElement("li");
+        item.append(createElement("span","dn-timeline-year",String(year)));
+        const names = createElement("div","dn-timeline-names");
+        people.forEach(person => {
+            const button = createElement("button","dn-name-button",person.ten);
+            button.type="button";
+            button.addEventListener("click",() => dnRevealPerson(person));
+            names.append(button);
+        });
+        item.append(names);
+        (index < 6 ? primary : rest).append(item);
+    });
+    get("dnTimelineMore").hidden = years.size <= 6;
+    get("dnTimelineMoreLabel").textContent = "Xem " + Math.max(0,years.size-6) + " mốc tiếp theo";
+    overview.hidden = false;
+}
