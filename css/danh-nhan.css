@@ -700,3 +700,69 @@
     background: #800000;
     color: #ffffff;
 }
+/* V5.2.1 – Tổng quan, thống kê và dòng thời gian */
+.dn-page [hidden] { display: none !important; }
+.dn-overview { padding: 6px 0 30px; }
+.dn-metrics {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px; margin: 0;
+}
+.dn-metrics > div {
+    padding: 20px 14px; border-radius: 14px; border: 1px solid #d8bc82;
+    background: #fffdf7; display: flex; flex-direction: column-reverse;
+    text-align: center; min-width: 0;
+}
+.dn-metrics dt { font-size: 15px; color: #655f55; font-weight: 600; }
+.dn-metrics dd {
+    font-family: Georgia, serif; font-weight: 700; font-size: clamp(30px,4vw,43px);
+    color: #800000; line-height: 1.2; margin: 0 0 7px; font-variant-numeric: tabular-nums;
+}
+.dn-data-note { color:#655f55; font-size: 14px; line-height: 1.55; margin: 12px 0; }
+.dn-overview > .dn-data-note { text-align:center; }
+.dn-explore-panels {
+    display: grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr);
+    gap: 20px; align-items: start; margin-top: 25px;
+}
+.dn-panel {
+    background:#fff; border:1px solid #d8bc82; border-radius:16px;
+    padding:clamp(17px,3vw,27px); min-width:0; box-shadow:0 5px 18px rgba(80,30,0,.06);
+}
+.dn-panel h3 {font-size:clamp(20px,2vw,26px);font-family:Georgia,serif;color:#800000;margin:0 0 7px;line-height:1.3}
+.dn-panel > p {margin:0 0 15px;}
+.dn-period-chart {display:grid;gap:10px}
+.dn-period-button {
+    width:100%;display:block;text-align:left;border:1px solid transparent;background:#faf6eb;
+    border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit;color:#5e4c39;
+}
+.dn-period-button:hover {border-color:#a47d36;background:#f5e8c9;}
+.dn-period-button:disabled {cursor:default;opacity:.75;}
+.dn-period-label {display:flex;justify-content:space-between;gap:10px;font-weight:700;}
+.dn-period-track {display:block;background:#eadcc1;border-radius:8px;height:9px;margin-top:7px;overflow:hidden;}
+.dn-period-fill {display:block;background:#9b1717;height:100%;border-radius:8px;}
+.dn-timeline {list-style:none;margin:0;padding:0 0 0 13px;border-left:2px solid #d4af37;}
+.dn-timeline li {position:relative;padding:0 0 14px 12px;min-width:0;}
+.dn-timeline li::before {content:"";position:absolute;left:-19px;top:11px;background:#800000;width:10px;height:10px;border-radius:50%;border:2px solid #fff;}
+.dn-timeline-year {display:block;font-weight:800;color:#800000;font-size:17px;font-variant-numeric:tabular-nums;}
+.dn-timeline-names {display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.dn-name-button {
+    background:#fff8e8;color:#701414;border:1px solid #d8bc82;border-radius:6px;padding:6px 10px;
+    font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere;
+}
+.dn-name-button:hover {background:#f5e8c9;}
+.dn-timeline-more {margin:4px 0 16px;}
+.dn-timeline-more summary {cursor:pointer;color:#800000;font-weight:700;padding:9px 0;}
+.dn-timeline-more .dn-timeline {margin-top:10px;}
+.dn-directory-tools {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;}
+.dn-directory-tools #dnCount {margin:0;}
+.dn-sort-field {display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.dn-sort-field select {border:1px solid #d8bc82;border-radius:8px;background:#fff;color:#46362b;font:inherit;padding:8px 10px;max-width:100%;}
+.dn-card:focus {outline:3px solid #a47d36;outline-offset:4px;}
+.dn-panel button:focus-visible,.dn-panel summary:focus-visible,.dn-sort-field select:focus-visible {outline:3px solid #a47d36;outline-offset:3px;}
+@media (max-width:850px) {.dn-explore-panels {grid-template-columns:minmax(0,1fr);}}
+@media (max-width:600px) {
+    .dn-metrics {gap:7px;}
+    .dn-metrics > div {padding:13px 6px;}
+    .dn-metrics dt {font-size:12px;}
+    .dn-metrics dd {font-size:29px;}
+    .dn-directory-tools {align-items:flex-start;flex-direction:column;}
+}
