@@ -664,7 +664,7 @@ function dnProfileId(person) {
     return normalizeText(person.ten).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 function dnProfileHref(person) {
-    return "danh-nhan-chi-tiet.html?id=" + encodeURIComponent(dnProfileId(person));
+    return "danh-nhan-" + encodeURIComponent(dnProfileId(person)) + ".html";
 }
 function dnProfilePeriod(person) {
     return person.thoiKy === "Khác" ? "Thời kỳ khác" : person.thoiKy ? "Thời " + person.thoiKy : "Chưa có dữ liệu";
@@ -720,6 +720,9 @@ function dnProfileRender() {
     dnProfileSetMeta('meta[name="description"]',description);
     dnProfileSetMeta('meta[property="og:title"]',title);
     dnProfileSetMeta('meta[property="og:description"]',description);
+    dnProfileSetMeta('meta[property="og:url"]',canonical);
+    dnProfileSetMeta('meta[name="twitter:title"]',title);
+    dnProfileSetMeta('meta[name="twitter:description"]',description);
     const link = document.createElement("link");
     link.rel = "canonical"; link.href = canonical; document.head.append(link);
     const crumb = document.getElementById("dnProfileCrumb");
@@ -814,7 +817,8 @@ function dnProfileRender() {
     const field = createElement("input","dn-profile-url");
     field.type = "url"; field.readOnly = true; field.value = canonical; field.setAttribute("aria-label","Đường dẫn hồ sơ");
     const button = createElement("button","dn-profile-btn","Sao chép đường dẫn"); button.type = "button";
-    const status = createElement("p","dn-profile-note"); status.setAttribute("role","status");
+    const status = createElement("p","dn-profile-note"); status.setAttribute("role","status"); status.setAttribute("data-dn-copy-status","");
+    button.setAttribute("data-dn-copy","");
     button.addEventListener("click",async () => {
         try {
             await navigator.clipboard.writeText(canonical);

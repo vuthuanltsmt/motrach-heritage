@@ -1,5 +1,5 @@
 /**
- * Di sản Mộ Trạch V5.2.3 — navigation between existing heritage records.
+ * Di sản Mộ Trạch V5.2.4 — navigation between existing heritage records.
  * No database writes, no new genealogical claims, no external calls.
  */
 (() => {
@@ -14,7 +14,7 @@
     ]);
 
     function profileHref(id) {
-        return "danh-nhan-chi-tiet.html?id=" + encodeURIComponent(id);
+        return "danh-nhan-" + encodeURIComponent(id) + ".html";
     }
 
     function anchor(label, href, className) {
