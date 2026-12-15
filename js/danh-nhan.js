@@ -772,11 +772,33 @@ function dnProfileRender() {
             });
             familySection.append(list);
         }
-    } else {
+    } else if (dnProfileId(person) !== "vu-hon") {
         familySection.append(createElement("p","","Hồ sơ này chưa có liên kết gia phả được thiết lập."));
         const fl = createElement("a","dn-profile-btn","Tra cứu gia phả →"); fl.href = "gia-pha.html"; familySection.append(fl);
     }
+    // V5.2.3: Explicitly distinguish existing family associations from
+    // independently verified genealogical claims. Do not infer from surnames.
+    if (family) {
+        familySection.append(createElement("p","dn-profile-note","Liên kết theo danh mục gia phả hiện có; cần đối chiếu gia phả và tư liệu gốc khi nghiên cứu."));
+    }
+    if (dnProfileId(person) === "vu-hon") {
+        const roots = createElement("a","dn-profile-link","Sơ đồ chi – phái Mộ Trạch →");
+        roots.href = "gia-pha.html#gpTree";
+        familySection.append(createElement("p","","Chuyên mục gia phả hiện giới thiệu Vũ Hồn là Đức Thần tổ; không xác định chi, phái cho hồ sơ này."),roots);
+    }
     side.append(familySection);
+
+    // Only one directly documented site relationship in the current website.
+    // Other profiles retain the general heritage directory, with no assertion
+    // of a historical connection to any specific monument.
+    if (dnProfileId(person) === "vu-hon") {
+        const site = dnProfileSection("Di tích liên quan");
+        site.append(createElement("p","","Lăng Thần – Mộ cụ Vũ Hồn. Theo hồ sơ di tích hiện có của website."));
+        const visit = createElement("a","dn-profile-btn","Xem di tích Lăng Thần →");
+        visit.href = "detail.html?id=1";
+        site.append(visit);
+        side.append(site);
+    }
     const resources = dnProfileSection("Khám phá tư liệu");
     const links = [["Di tích Mộ Trạch","heritage.html"],["Thư viện di sản số","thu-vien.html"],["Đóng góp hoặc đính chính tư liệu","lien-he.html"]];
     const resourcesList = createElement("ul","dn-profile-related");
