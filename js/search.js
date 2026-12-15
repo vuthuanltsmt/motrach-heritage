@@ -214,7 +214,11 @@ function initializeSearch() {
     const sources={static:[],heritage:[],post:[]};
     function merge() {
         const byUrl=new Map();
-        for(const d of [...sources.static,...sources.heritage,...sources.post]) byUrl.set(d.url,d);
+      const staticDocs = sources.heritage.length
+    ? sources.static.filter(d => d.kind !== "heritage")
+    : sources.static;
+
+for(const d of [...staticDocs,...sources.heritage,...sources.post]) byUrl.set(d.url,d);
         docs=[...byUrl.values()];
         refresh();
     }
