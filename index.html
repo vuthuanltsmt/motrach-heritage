@@ -1412,5 +1412,14 @@ function toggleMenu() {
 
 <script type="module" src="js/visitor-tracker.js"></script>
 <script type="module" src="js/home-latest-news.js?v=5.1.1"></script>
+
+<script src="/js/google-analytics.js"></script>
+
+<script>
+    if (localStorage.getItem('motrach-ga-consent') === 'granted') {
+        window.initGoogleAnalytics();
+    }
+</script>
+
 </body>
 </html>
