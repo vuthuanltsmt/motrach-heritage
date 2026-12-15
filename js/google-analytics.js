@@ -1,10 +1,10 @@
+
 // Google Analytics 4 - Di san Mo Trach
 (function () {
     const GA_ID = 'G-W89J3H9XR6';
 
     if (window.location.hostname !== 'disanmotrach.com.vn') return;
 
-    // Khong tai Google Analytics truoc khi khach dong y.
     window['ga-disable-' + GA_ID] = true;
 
     const allowedPages = new Set([
@@ -29,7 +29,20 @@
     window.initGoogleAnalytics = function () {
         if (window['ga-disable-' + GA_ID] !== false) return;
         if (!allowedPages.has(window.location.pathname)) return;
-        if (window.location.search || window.location.hash) return;
+
+        const campaignKeys = new Set([
+            'utm_source', 'utm_medium', 'utm_campaign',
+            'utm_content', 'utm_term', 'utm_id'
+        ]);
+
+        for (const [key, value] of new URLSearchParams(window.location.search)) {
+            if (!campaignKeys.has(key) ||
+                !/^[a-z0-9._~-]{1,100}$/i.test(value)) return;
+        }
+
+        const fragment = window.location.hash;
+        if (fragment && !/^#[a-z][a-z0-9_-]{0,79}$/i.test(fragment)) return;
+
         if (window.__motrachGAInitialized) return;
 
         window.__motrachGAInitialized = true;
@@ -39,7 +52,6 @@
             window.dataLayer.push(arguments);
         };
 
-        // Consent Mode: khong dong y quang cao; thong ke chi khi dong y.
         gtag('consent', 'default', {
             analytics_storage: 'denied',
             ad_storage: 'denied',
@@ -56,7 +68,6 @@
 
         gtag('js', new Date());
 
-        // Thong nhat hai duong dan cua trang chu.
         const pagePath = window.location.pathname === '/index.html'
             ? '/'
             : window.location.pathname;
