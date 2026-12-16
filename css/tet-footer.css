@@ -1,0 +1,40 @@
+/* Di sản Mộ Trạch | V5.3.6 | Banner Tết dùng chung.
+   Chỉ áp dụng cho banner, không ghi đè CSS chân trang hiện có. */
+.mt-tet-footer{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  max-width:1440px;
+  min-width:0;
+  margin:0 auto;
+  padding:0;
+  flex:0 0 auto;
+  grid-column:1 / -1;
+  background:#e7b765;
+  overflow:hidden;
+}
+.mt-tet-footer picture{
+  display:block;
+  width:100%;
+  aspect-ratio:3 / 1;
+  overflow:hidden;
+}
+.mt-tet-footer img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  object-fit:cover;
+  object-position:50% 50%;
+}
+@media (max-width:600px){
+  /* Cắt bớt hai mép tranh, giữ tiêu đề giữa để chữ đủ lớn. */
+  .mt-tet-footer picture{aspect-ratio:2 / 1}
+}
+@media print{
+  .mt-tet-footer{display:none!important}
+}
