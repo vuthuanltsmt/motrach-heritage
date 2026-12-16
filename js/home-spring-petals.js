@@ -7,7 +7,7 @@
     start: "2026-12-16",
     end: "2027-02-28",
     petals: 20,
-    imageName: "banner-tet-2027.webp"
+    imageName: "banner-tet-2027-sen-vang-v2.webp"
   });
 
   function vietnamDate() {
