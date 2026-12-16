@@ -76,3 +76,31 @@
 @media print{
   .mt-home-petal-stage{display:none!important}
 }
+/* V5.3.7: Hoàn thiện biểu tượng bật/tắt hoa đào */
+.mt-home-petal-toggle {
+  font-size: 0 !important;
+}
+
+.mt-home-petal-toggle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: 10px;
+  height: 12px;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  pointer-events: none;
+}
+
+.mt-home-petal-off .mt-home-petal-toggle::before {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid currentColor;
+  margin-left: 1px;
+}
