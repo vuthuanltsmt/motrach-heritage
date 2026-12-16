@@ -2,12 +2,76 @@
   "version": 1,
   "tracks": [
     {
+      "id": "motrach-002",
+      "title": "Mộ Trạch quê hương tôi",
+      "titleEn": "Mo Trach, My Homeland",
+      "category": "motrach",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=Zo01TBmtges",
+      "source": "YouTube"
+    },
+    {
+      "id": "motrach-003",
+      "title": "Tự hào họ Vũ quê ta",
+      "titleEn": "Pride in Our Homeland’s Vu Clan",
+      "category": "motrach",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=19CnbtheLmM",
+      "source": "YouTube"
+    },
+    {
       "id": "motrach-001",
       "title": "Dâng văn chầu Tổ",
       "titleEn": "Ritual Hymn Honoring the Ancestor",
-      "category": "motrach",
+      "artist": "Khánh An",
+      "category": "traditional",
       "type": "youtube",
       "src": "https://www.youtube.com/watch?v=LREqhimSFzo",
+      "source": "YouTube – Khánh An Bolero"
+    },
+    {
+      "id": "spring-001",
+      "title": "Mùa chim én bay",
+      "titleEn": "Season of Flying Swallows",
+      "category": "spring",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=o2E0W8mBhCY",
+      "source": "YouTube"
+    },
+    {
+      "id": "spring-002",
+      "title": "Mùa xuân nho nhỏ",
+      "titleEn": "A Little Spring",
+      "category": "spring",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=1j3tVc_PLy0",
+      "source": "YouTube"
+    },
+    {
+      "id": "spring-003",
+      "title": "Mùa xuân làng lúa, làng hoa",
+      "titleEn": "Spring in Rice and Flower Villages",
+      "category": "spring",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=ofQ6yeFlDhs",
+      "source": "YouTube"
+    },
+    {
+      "id": "spring-004",
+      "title": "Tâm sự nàng xuân",
+      "titleEn": "The Spring Maiden’s Thoughts",
+      "category": "spring",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=yHvhFkWXwLc",
+      "source": "YouTube"
+    },
+    {
+      "id": "spring-005",
+      "title": "Dịu dàng sắc xuân",
+      "titleEn": "Gentle Colors of Spring",
+      "category": "spring",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=dEn7L_wxL3M",
       "source": "YouTube"
     }
   ]
