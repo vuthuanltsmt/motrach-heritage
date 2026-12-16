@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-16",
+  "scope": "Tên họ từng được tư liệu ghi nhận liên quan Mộ Trạch; không phải danh sách dòng họ đang cư trú năm 2026, không xác định tất cả người cùng họ thuộc một huyết thống.",
+  "groups": {
+    "historical": "Có tư liệu nhân vật",
+    "multiple": "Nhiều nguồn ghi nhận",
+    "limited": "Cần bổ sung đối chiếu"
+  },
+  "records": [
+    {
+      "id": "ho-le",
+      "name": "Lê",
+      "group": "historical",
+      "summary": "Dòng họ có gia phả được dẫn lại trong tư liệu, nhiều danh nhân và nhà thờ Trung Hiếu đường.",
+      "claims": [
+        {
+          "text": "Theo bản gia phả được báo địa phương dẫn, thủy tổ là Lê Hữu Huy, quê Lão Lạt, huyện Thuần Lộc, Ái Châu (Thanh Hóa). Con ông là Lê Như Du lấy vợ người Mộ Trạch rồi về quê vợ lập nghiệp.",
+          "sources": [
+            "S06"
+          ]
+        },
+        {
+          "text": "Các vị khoa bảng được ghi trong khảo cứu bia Văn chỉ Đường An: Lê Nại (Trạng nguyên, 1505), Lê Tư (1511), Lê Quang Bí (1526), Lê Công Triều (1659).",
+          "sources": [
+            "S08"
+          ]
+        },
+        {
+          "text": "Lê Cảnh Tuân gắn với Vạn ngôn thư. Năm thi và học vị còn có cách ghi khác nhau; không chốt một niên đại duy nhất.",
+          "sources": [
+            "S06",
+            "S07"
+          ]
+        },
+        {
+          "text": "Nhà thờ họ Lê được gọi là Trung Hiếu đường; tư liệu còn nhắc đến bia Tô Quận công thần đạo bi minh.",
+          "sources": [
+            "S07"
+          ]
+        }
+      ],
+      "researchNeeded": "Đối chiếu gia phả gốc, thác bản bia và hiện trạng nhà thờ; xác minh các ngành, chi phái.",
+      "links": [
+        {
+          "title": "Lê Nại",
+          "url": "danh-nhan-le-nai.html"
+        },
+        {
+          "title": "Lê Tư",
+          "url": "danh-nhan-le-tu.html"
+        },
+        {
+          "title": "Lê Quang Bí",
+          "url": "danh-nhan-le-quang-bi.html"
+        },
+        {
+          "title": "Lê Công Triều",
+          "url": "danh-nhan-le-cong-trieu.html"
+        }
+      ],
+      "keywords": "Lê Hữu Huy Lê Như Du Lê Cảnh Tuân Trung Hiếu Đường Vạn ngôn thư"
+    },
+    {
+      "id": "ho-nhu",
+      "name": "Nhữ",
+      "group": "historical",
+      "summary": "Có danh nhân được ghi trong văn bia và manh mối quan hệ gia phả với họ Vũ.",
+      "claims": [
+        {
+          "text": "Bia Văn chỉ Đường An ghi Tiến sĩ Nhữ Mậu Tổ, khoa Bính Tuất 1526, người xã Mộ Trạch.",
+          "sources": [
+            "S08"
+          ]
+        },
+        {
+          "text": "Bản khảo cứu Đinh từ tự điển gọi tên Nhữ Mậu Tô, cùng khoa 1526, hiệu Thuần Hiên, chức Tả thị lang Bộ Lễ. Đây nhiều khả năng là cách ghi khác của cùng một người; cần đối chiếu chữ Hán, chưa tách thành hai danh nhân.",
+          "sources": [
+            "S09"
+          ]
+        },
+        {
+          "text": "Sưu khảo gia phả phái Kỷ nêu quan hệ hôn nhân với họ Nhữ, có tên Nhữ Công, Nhữ Xuân Sĩ, Nhữ Thị Tải, Nhữ Thị Hỷ.",
+          "sources": [
+            "S10"
+          ]
+        }
+      ],
+      "researchNeeded": "Xác minh nguồn gốc, nguyên bản tên húy và gia phả. Không đồng nhất họ Nhữ Mộ Trạch với Nhữ Hoạch Trạch hay Nhữ Xá.",
+      "links": [],
+      "keywords": "Nhữ Mậu Tổ Nhữ Mậu Tô Thuần Hiên Nhữ Công Nhữ Xuân Sĩ"
+    },
+    {
+      "id": "ho-nguyen",
+      "name": "Nguyễn",
+      "group": "historical",
+      "summary": "Có ghi nhận khoa bảng và văn bia; cần làm rõ địa giới làng xã lịch sử.",
+      "claims": [
+        {
+          "text": "Bản dịch văn bia khoa Quý Mùi (1703) ghi Nguyễn Thường Thái, người xã Mộ Trạch, huyện Đường An; chú thích tên Nguyễn Thường Thịnh. Bia Văn chỉ Đường An ghi tên Nguyễn Thường Thịnh.",
+          "sources": [
+            "S11",
+            "S08"
+          ]
+        },
+        {
+          "text": "Văn bia chùa Linh Quang năm 1707 ghi Nguyễn Thường Thái là người soạn.",
+          "sources": [
+            "S13"
+          ]
+        },
+        {
+          "text": "Sưu khảo của Vũ Hiệp đặt vấn đề vị tiến sĩ thuộc Nhuận Đông. Cần phân biệt xã Mộ Trạch xưa và thôn Mộ Trạch hiện nay; không kết luận nguyên quán theo địa giới hiện tại.",
+          "sources": [
+            "S12"
+          ]
+        }
+      ],
+      "researchNeeded": "Đối chiếu văn bia gốc, gia phả, phạm vi xã Mộ Trạch xưa và hiện trạng dòng họ.",
+      "links": [
+        {
+          "title": "Nguyễn Thường Thịnh (hồ sơ hiện có)",
+          "url": "danh-nhan-nguyen-thuong-thinh.html"
+        }
+      ],
+      "keywords": "Nguyễn Thường Thái Nguyễn Thường Thịnh Nhuận Đông Linh Quang"
+    },
+    {
+      "id": "ho-ta",
+      "name": "Tạ",
+      "group": "historical",
+      "summary": "Tư liệu tế tự của làng ghi một vị Tạ Tướng công; chưa rõ tên húy.",
+      "claims": [
+        {
+          "text": "Công trình của Viện Sử học và các nguồn địa phương ghi nhận họ Tạ tại Mộ Trạch.",
+          "sources": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05"
+          ]
+        },
+        {
+          "text": "Theo khảo cứu Đinh từ tự điển của Vũ Duy Mền, một vị được gọi là Tạ Tướng công có chức Đại học sĩ, Nhập nội hành khiển, Thị lang và hàm tam phẩm. Chưa xác định được tên húy hay khoa thi.",
+          "sources": [
+            "S09"
+          ]
+        }
+      ],
+      "researchNeeded": "Tìm nguyên bản Đinh từ tự điển, gia phả và tư liệu thờ tự; chưa tự lập tiểu sử hay học vị.",
+      "links": [],
+      "keywords": "Tạ Tướng công Đại học sĩ Nhập nội hành khiển"
+    },
+    {
+      "id": "ho-cao",
+      "name": "Cao",
+      "group": "multiple",
+      "summary": "Họ được nhiều công trình và bài viết về Mộ Trạch ghi nhận.",
+      "claims": [
+        {
+          "text": "Có mặt trong danh sách các họ trong công trình Viện Sử học, Tạp chí Di sản văn hóa và báo chí các năm 2012, 2019, 2024.",
+          "sources": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05"
+          ]
+        }
+      ],
+      "researchNeeded": "Chưa có gia phả, thủy tổ, thời điểm định cư hoặc thông tin nhà thờ được đối chiếu.",
+      "links": [],
+      "keywords": ""
+    },
+    {
+      "id": "ho-truong",
+      "name": "Trương",
+      "group": "multiple",
+      "summary": "Được nhiều nguồn ghi nhận trong đời sống và lịch sử làng.",
+      "claims": [
+        {
+          "text": "Có mặt trong danh sách ở công trình lịch sử, nghiên cứu di sản và báo chí các năm 2012, 2019, 2024.",
+          "sources": [
+            "S01",
+            "S02",
+            "S03",
+            "S04",
+            "S05"
+          ]
+        }
+      ],
+      "researchNeeded": "Xác minh gia phả, chi họ, di tích và hiện trạng cư trú; không gán danh nhân ở làng khác.",
+      "links": [],
+      "keywords": ""
+    },
+    {
+      "id": "ho-luong",
+      "name": "Lương",
+      "group": "multiple",
+      "summary": "Được ghi trong tư liệu lịch sử, nghiên cứu di sản và báo chí.",
+      "claims": [
+        {
+          "text": "Có tên trong công trình lịch sử, Tạp chí Di sản văn hóa và bài viết năm 2012 về khuyến học Mộ Trạch.",
+          "sources": [
+            "S01",
+            "S02",
+            "S03"
+          ]
+        }
+      ],
+      "researchNeeded": "Chưa có tư liệu riêng về thủy tổ, chi họ hoặc nhà thờ; cần kiểm chứng hiện trạng.",
+      "links": [],
+      "keywords": ""
+    },
+    {
+      "id": "ho-pham",
+      "name": "Phạm",
+      "group": "multiple",
+      "summary": "Có tên trong hai công trình nghiên cứu về Mộ Trạch.",
+      "claims": [
+        {
+          "text": "Lịch sử Việt Nam và bài viết về bảo tồn di sản Nho giáo đều ghi nhận họ Phạm tại Mộ Trạch.",
+          "sources": [
+            "S01",
+            "S02"
+          ]
+        }
+      ],
+      "researchNeeded": "Cần xác minh gia phả, địa điểm định cư và hiện trạng năm 2026.",
+      "links": [],
+      "keywords": ""
+    },
+    {
+      "id": "ho-to",
+      "name": "Tô",
+      "group": "limited",
+      "summary": "Ghi nhận từng đến Mộ Trạch lập nghiệp trong một công trình lịch sử.",
+      "claims": [
+        {
+          "text": "Có tên trong sách Lịch sử Việt Nam, tập 1, trang 436.",
+          "sources": [
+            "S01"
+          ]
+        }
+      ],
+      "researchNeeded": "Cần tìm nguồn độc lập và xác minh xem còn dòng họ cư trú tại thôn hiện nay hay không.",
+      "links": [],
+      "keywords": ""
+    },
+    {
+      "id": "ho-doan",
+      "name": "Đoàn",
+      "group": "limited",
+      "summary": "Ghi nhận trong tư liệu lịch sử về các họ đến Mộ Trạch.",
+      "claims": [
+        {
+          "text": "Có tên trong sách Lịch sử Việt Nam, tập 1, trang 436.",
+          "sources": [
+            "S01"
+          ]
+        }
+      ],
+      "researchNeeded": "Cần đối chiếu gia phả, văn bia và tư liệu địa phương; chưa xác nhận hiện trạng.",
+      "links": [],
+      "keywords": ""
+    },
+    {
+      "id": "ho-mac",
+      "name": "Mạc",
+      "group": "limited",
+      "summary": "Ghi nhận trong công trình lịch sử; chưa có gia phả riêng.",
+      "claims": [
+        {
+          "text": "Có tên trong sách Lịch sử Việt Nam, tập 1, trang 436.",
+          "sources": [
+            "S01"
+          ]
+        }
+      ],
+      "researchNeeded": "Chưa có căn cứ liên hệ với hoàng tộc nhà Mạc. Cần xác minh nguồn gốc và hiện trạng.",
+      "links": [],
+      "keywords": ""
+    },
+    {
+      "id": "ho-duong",
+      "name": "Đương",
+      "group": "limited",
+      "summary": "Được báo chí địa phương năm 2024 nhắc tên.",
+      "claims": [
+        {
+          "text": "Báo Hải Phòng ngày 20/6/2024 ghi họ Đương trong danh sách các họ theo lời người dân; thông tin đăng lại không được tính là nguồn độc lập.",
+          "sources": [
+            "S05"
+          ]
+        }
+      ],
+      "researchNeeded": "Xác minh chính tả họ, gia phả và đại diện dòng họ tại thôn; chưa suy diễn nguồn gốc.",
+      "links": [],
+      "keywords": ""
+    }
+  ],
+  "researchLead": {
+    "id": "hoang-bich",
+    "title": "Manh mối: Hoàng Bích",
+    "text": "Mô tả văn bia chùa Linh Quang năm 1707 ghi Hoàng Bích (黃碧), xã trưởng, là người viết bia. Văn bia liên quan hai thôn Trong, Ngoài thuộc xã Mộ Trạch xưa. Chưa đủ căn cứ để đưa họ Hoàng vào danh mục 12 họ của thôn Mộ Trạch.",
+    "sources": [
+      "S13"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Lịch sử Việt Nam, tập 1: Từ khởi thủy đến thế kỷ X",
+      "author": "Vũ Duy Mền (chủ biên), Viện Sử học",
+      "year": "2017",
+      "locator": "NXB Khoa học xã hội, tr. 436 (trang PDF 438)",
+      "url": "https://www.tqsqk7.edu.vn/upload/16/130/L%E1%BB%8Bch%20s%E1%BB%AD%20Vi%E1%BB%87t%20Nam%20t%E1%BA%ADp%2001%20%20%20T%E1%BB%AB%20Kh%E1%BB%9Fi%20th%E1%BB%A7y%20%C4%91%E1%BA%BFn%20Th%E1%BA%BF%20k%E1%BB%B7%20X%20V%C5%A9%20Duy%20M%E1%BB%81n%202017.pdf#page=438",
+      "type": "Công trình nghiên cứu",
+      "note": "Liệt kê 11 họ khác từng đến lập nghiệp. Không phải kiểm kê dân cư hiện nay."
+    },
+    {
+      "id": "S02",
+      "title": "Bảo tàng “Hán – Nôm” – một phương thức bảo tồn di sản Nho giáo Việt Nam",
+      "author": "Đặng Văn Bài",
+      "year": "2013",
+      "locator": "Tạp chí Di sản văn hóa, số 2 (43), tr. 36–37",
+      "url": "https://dsvh.gov.vn/Upload/files/Tap%20chi%20DSVH/So%2043/4308_Bao%20tang%20Han%20Nom%20mot%20phuong%20thuc%20bao%20ton%20di%20san%20Nho%20giao%20Viet%20Nam.pdf#page=2",
+      "type": "Nghiên cứu di sản",
+      "note": "Nêu chín họ gồm họ Vũ. Không khẳng định danh sách đầy đủ cho năm 2026."
+    },
+    {
+      "id": "S03",
+      "title": "“Làng đại học” ở xứ Đông",
+      "author": "Báo Pháp luật Việt Nam",
+      "year": "2012",
+      "locator": "Đoạn về các họ và phong trào khuyến học",
+      "url": "https://baophapluat.vn/lang-dai-hoc-o-xu-dong-post157692.html",
+      "type": "Báo chí",
+      "note": "Nêu Vũ, Lê, Nhữ, Tạ, Lương, Cao, Trương, Nguyễn trong bối cảnh đời sống làng."
+    },
+    {
+      "id": "S04",
+      "title": "Làng Mộ Trạch: Chảy mãi “mạch chữ” xứ Đông",
+      "author": "Mai Linh, VOV",
+      "year": "17/02/2019",
+      "locator": "Đoạn về các họ cư trú",
+      "url": "https://vovworld.vn/vi-VN/chuyen-cua-lang/lang-mo-trach-chay-mai-mach-chu-xu-dong-1646252.vov5",
+      "type": "Báo chí",
+      "note": "Nêu Vũ, Lê, Nhữ, Nguyễn, Tạ, Cao, Trương. Thống kê khoa bảng cần tiếp tục đối chiếu."
+    },
+    {
+      "id": "S05",
+      "title": "Một chi họ Vũ làng Mộ Trạch (Hải Dương) 3 đời liên tiếp có người đỗ tiến sĩ",
+      "author": "Tâm Hà, Báo Hải Phòng",
+      "year": "20/06/2024",
+      "locator": "Đoạn dẫn lời người dân về các họ",
+      "url": "https://baohaiphong.vn/mot-chi-ho-vu-lang-mo-trach-hai-duong-3-doi-lien-tiep-co-nguoi-do-tien-si-385105.html",
+      "type": "Báo chí địa phương",
+      "note": "Có họ Đương; tên họ cần xác nhận tại địa phương. Bài đăng lại không tính là nguồn độc lập."
+    },
+    {
+      "id": "S06",
+      "title": "Tấm gương trung hiếu, tiết nghĩa của bốn cha con họ Lê làng Mộ Trạch",
+      "author": "Tâm Hà, Báo Hải Phòng",
+      "year": "22/04/2024",
+      "locator": "Phần nguồn gốc và gia phả họ Lê",
+      "url": "https://baohaiphong.vn/tam-guong-trung-hieu-tiet-nghia-cua-bon-cha-con-ho-le-lang-mo-trach-379609.html",
+      "type": "Báo chí dẫn gia phả",
+      "note": "Dẫn Lê thị gia phả sự tích ký, bản dịch/chú thích của Nguyễn Văn Nguyên; có các cách ghi khác nhau về khoa thi của Lê Cảnh Tuân."
+    },
+    {
+      "id": "S07",
+      "title": "“Vạn ngôn thư” và kế sách tái lập triều Trần",
+      "author": "Trần Siêu, Báo Giáo dục & Thời đại",
+      "year": "13/05/2024",
+      "locator": "Các đoạn về gia phả, nhà thờ Trung Hiếu đường và văn bia",
+      "url": "https://giaoducthoidai.vn/van-ngon-thu-va-ke-sach-tai-lap-trieu-tran-post682599.html",
+      "type": "Báo chí dẫn sử liệu",
+      "note": "Nêu danh nhân, nhà thờ họ Lê và bia Tô Quận công thần đạo bi minh."
+    },
+    {
+      "id": "S08",
+      "title": "Tạp chí Hán Nôm, số 4/1997 – khảo cứu bia Văn chỉ Đường An",
+      "author": "Viện Nghiên cứu Hán Nôm (bản số hóa tạp chí)",
+      "year": "1997",
+      "locator": "Danh sách tiên hiền: các mục 31, 36, 42, 43, 73, 87",
+      "url": "https://hannom.vass.gov.vn/web/tchn/DATA1/9704v.htm",
+      "type": "Khảo cứu văn bia",
+      "note": "Ghi Lê Nại, Lê Tư, Lê Quang Bí, Nhữ Mậu Tổ, Lê Công Triều và Nguyễn Thường Thịnh."
+    },
+    {
+      "id": "S09",
+      "title": "Thành tựu nho học và truyền thống đậu đạt của họ Vũ – Lê ở Mộ Trạch",
+      "author": "Vũ Duy Mền, Viện Sử học (bản đăng lại trên trang họ Vũ Phúc)",
+      "year": "11/2004 (hội nghị)",
+      "locator": "Khảo cứu Đinh từ tự điển, mục 2, 13 và 20",
+      "url": "https://donghovuphuc.org/thanh-tuu-nho-hoc-va-truyen-thong-dau-dat-cua-ho-vu-le-o-mo-trach/",
+      "type": "Nghiên cứu, bản đăng lại",
+      "note": "Ghi Tạ Tướng công (chưa rõ tên húy) và Nhữ Mậu Tô; cần đối chiếu nguyên bản."
+    },
+    {
+      "id": "S10",
+      "title": "Một chút tìm hiểu về Tích Thiện Đường & phái Kỷ của họ Vũ làng Mộ Trạch",
+      "author": "Vũ Hiệp, trang họ Vũ – Võ",
+      "year": "Chưa xác định năm đăng",
+      "locator": "Đoạn về phụ lục gia phả họ Nhữ",
+      "url": "https://www.hovuvo.com/Default.aspx?NewsID=225&View=ViewNews",
+      "type": "Sưu khảo gia phả",
+      "note": "Manh mối về họ Nhữ và quan hệ hôn nhân với phái Kỷ, chưa kiểm tra bản phả gốc."
+    },
+    {
+      "id": "S11",
+      "title": "Văn bia khoa Quý Mùi (1703), dựng năm 1717",
+      "author": "Bản phiên dịch đăng lại trên trang dòng họ Ninh",
+      "year": "1717 (niên đại bia)",
+      "locator": "Bia khoa 1703, mục Nguyễn Thường Thái",
+      "url": "https://honinh.com/82-van-bia-tai-van-mieu-ha-noi-tu-khoa-thi-1442-den-khoa-thi-1779/55/",
+      "type": "Bản dịch văn bia đăng lại",
+      "note": "Tên Nguyễn Thường Thái, chú thích có tên Nguyễn Thường Thịnh; cần đối chiếu thác bản."
+    },
+    {
+      "id": "S12",
+      "title": "Văn chỉ làng Mộ Trạch thời xưa thờ phụng và tôn vinh bao nhiêu tiên danh nho",
+      "author": "Vũ Hiệp, trang họ Vũ – Võ",
+      "year": "2007 (thời điểm sưu khảo nêu trong bài)",
+      "locator": "Đoạn đối chiếu Cổ lệ tham định và Đinh từ tự điển",
+      "url": "https://hovuvo.com/Default.aspx?NewsID=235&View=ViewNews",
+      "type": "Sưu khảo địa phương",
+      "note": "Đặt vấn đề phạm vi quê quán của Nguyễn Thường Thịnh (Nhuận Đông)."
+    },
+    {
+      "id": "S13",
+      "title": "Trùng tu Linh Quang tự / Phổ tư công đức / Hưng công tín thí bi",
+      "author": "Chốn Thiêng, bản mô tả thác bản văn bia",
+      "year": "1707 (niên đại bia)",
+      "locator": "Ký hiệu 19856–19859, mã VB001601",
+      "url": "https://chonthieng.com/van-bia/trung-tu-linh-quang-tu-pho-tu-cong-duc-hung-cong-tin-thi-bi-pho-tu-cong-duc/",
+      "type": "Mô tả thác bản",
+      "note": "Ghi Nguyễn Thường Thái soạn, Hoàng Bích viết; bia liên quan hai thôn thuộc xã Mộ Trạch xưa."
+    },
+    {
+      "id": "S14",
+      "title": "Hương ước – văn bản và nội dung qua thư tịch Hán Nôm",
+      "author": "Viện Nghiên cứu Hán Nôm, TBHNH 2001",
+      "year": "2001",
+      "locator": "Danh mục số 54–55: A.743 và VHv.1215–1220",
+      "url": "https://hannom.vass.gov.vn/tong-muc-luc/70-huong-uoc-van-ban-va-noi-dung-qua-thu-tich-han-nom-tbhnh-2001-505032",
+      "type": "Danh mục thư tịch",
+      "note": "Định vị tài liệu Mộ Trạch tự điển cổ lệ và Mộ Trạch xã cựu khoán; chưa đọc nguyên bản."
+    }
+  ]
+}
