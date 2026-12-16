@@ -87,3 +87,42 @@ body.dh-page{margin:0;background:#faf7ef;color:#2c2923;font:16px/1.6 system-ui,-
 @media(max-width:620px){.dh-wrap{width:calc(100% - 30px)}.dh-header-inner{display:block}.dh-header nav{margin-top:12px;gap:9px 15px}.dh-breadcrumb{padding:14px 0}.dh-hero{grid-template-columns:1fr;gap:23px;padding:25px 21px}.dh-hero h1{font-size:38px}.dh-scope{border-left:0;border-top:1px solid #d1bda0;padding:20px 0 0}.dh-scope h2{font-size:20px}.dh-count{font-size:45px}.dh-section{padding-top:30px}.dh-section-heading{display:block}.dh-section-heading>a{display:inline-block;margin-top:9px}.dh-grid,.dh-method-grid{grid-template-columns:1fr;gap:10px}.dh-summary{min-height:0}.dh-record{padding:17px}.dh-filters button{font-size:12px}.dh-section h2{font-size:25px}.dh-controls{padding:14px}.dh-research{padding:17px}.dh-footer .dh-wrap{display:block}.dh-footer p{margin-top:10px}.dh-sources li{padding:14px;gap:8px;grid-template-columns:39px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.dh-header,.dh-breadcrumb,.dh-controls,.dh-footer,.dh-primary,.dh-secondary,.dh-skip{display:none!important}.dh-wrap{width:100%}.dh-grid,.dh-method-grid{display:block}.dh-record{break-inside:avoid;margin:8px 0}.dh-hero{padding:16px}.dh-page a{color:inherit}.dh-summary{min-height:0}}
+
+/* V5.3.2 - Chuan hoa font tieng Viet */
+
+body.dh-page {
+    font-family: Arial, Tahoma, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+.dh-page h1,
+.dh-page h2,
+.dh-page h3,
+.dh-brand,
+.dh-count,
+.dh-family-mark {
+    font-family: Arial, Tahoma, sans-serif;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+.dh-summary,
+.dh-detail-inner,
+.dh-method-grid p,
+.dh-research p {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.dh-card-status,
+.dh-sources p,
+.dh-details summary {
+    font-size: 15px;
+}
+
+.dh-method-grid h3 {
+    font-size: 21px;
+}
