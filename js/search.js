@@ -1,13 +1,15 @@
 /**
- * Di sản Mộ Trạch V5.3 — unified search on the existing search page.
+ * Di sản Mộ Trạch V5.3.3 — unified search on the existing search page.
  * Public/static data plus only published posts. No writes, no privileged keys.
  */
 const KINDS = {
     all: "Tất cả", heritage: "🏛️ Di tích", person: "🎓 Danh nhân",
-    family: "🌳 Gia phả", post: "📰 Bài viết", library: "📚 Tư liệu"
+    family: "🌳 Gia phả", lineage: "🏘️ Dòng họ",
+    post: "📰 Bài viết", library: "📚 Tư liệu"
 };
 const ACTIONS = {
-    heritage: "Xem di tích →", person: "Xem hồ sơ →", family: "Xem gia phả →",
+    heritage: "Xem di tích →", person: "Xem hồ sơ →",
+    family: "Xem gia phả →", lineage: "Xem dòng họ →",
     post: "Đọc bài →", library: "Mở mục tư liệu →"
 };
 const PAGE_SIZE = 20;
@@ -100,6 +102,10 @@ async function jsonSource(url) {
 async function loadStatic() {
     return (await jsonSource("../data/search-index.json?v=5.3")).map(safeDocument).filter(Boolean);
 }
+async function loadLineages() {
+    const data=await jsonSource("../data/search-index-bo-sung.json?v=5.3.3");
+    return data.filter(d=>d&&d.kind==="lineage").map(safeDocument).filter(Boolean);
+}
 async function loadHeritage() {
     const data=await jsonSource("../data/heritage.json");
     return data.map(item=>safeDocument({kind:"heritage",title:item.name||"",
@@ -163,7 +169,7 @@ function initializeSearch() {
         buttons.set(key,b);filters.append(b);
     });
     const help=document.querySelector(".search-help");
-    if(help) help.textContent="Tìm không dấu, gần đúng khi gõ sai nhẹ; lọc theo 5 nhóm nội dung.";
+    if(help) help.textContent="Tìm không dấu, gần đúng khi gõ sai nhẹ; lọc theo 6 nhóm nội dung.";
     const state=text=>results.replaceChildren(element("div","state-box",text));
     function syncUrl() {
         const url=new URL(location.href),q=input.value.trim().slice(0,MAX_QUERY);
@@ -211,19 +217,18 @@ function initializeSearch() {
     function runSearch() {shown=PAGE_SIZE;syncUrl();refresh();}
     form.addEventListener("submit",e=>{e.preventDefault();clearTimeout(deferTimer);runSearch();});
     input.addEventListener("input",()=>{clearTimeout(deferTimer);deferTimer=setTimeout(runSearch,230);});
-    const sources={static:[],heritage:[],post:[]};
+    const sources={static:[],heritage:[],post:[],lineage:[]};
     function merge() {
         const byUrl=new Map();
-      const staticDocs = sources.heritage.length
-    ? sources.static.filter(d => d.kind !== "heritage")
-    : sources.static;
-
-for(const d of [...staticDocs,...sources.heritage,...sources.post]) byUrl.set(d.url,d);
+        const staticDocs = sources.heritage.length
+            ? sources.static.filter(d => d.kind !== "heritage")
+            : sources.static;
+        for(const d of [...staticDocs,...sources.heritage,...sources.post,...sources.lineage]) byUrl.set(d.url,d);
         docs=[...byUrl.values()];
         refresh();
     }
     // All sources load independently so a failure does not suppress other results.
-    let remaining=3;
+    let remaining=4;
     function finish() {remaining--;loading=remaining>0;merge();}
     loadStatic().then(d=>{sources.static=d;}).catch(()=>warnings.push("Chưa tải được danh nhân, gia phả hoặc tư liệu.")).finally(finish);
     loadHeritage().then(d=>{sources.heritage=d;}).catch(()=>warnings.push("Chưa tải được mô tả di tích đầy đủ; dùng chỉ mục dự phòng nếu có.")).finally(finish);
@@ -231,6 +236,9 @@ for(const d of [...staticDocs,...sources.heritage,...sources.post]) byUrl.set(d.
         sources.post=documents;
         if(capped) warnings.push("Bài viết: chỉ tra cứu 500 bài công khai mới nhất.");
     }).catch(()=>warnings.push("Chưa tải được bài viết; các nhóm còn lại vẫn có thể tra cứu.")).finally(finish);
+    loadLineages().then(d=>{sources.lineage=d;})
+        .catch(()=>warnings.push("Chưa tải được dữ liệu dòng họ; các nhóm còn lại vẫn có thể tra cứu."))
+        .finally(finish);
     refresh();
 }
 if(typeof document!=="undefined") initializeSearch();
