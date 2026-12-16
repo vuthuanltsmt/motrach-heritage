@@ -16,3 +16,19 @@
         }
     });
 })();
+;(() => {
+  if (!/^\/pages\/danh-nhan-[^/]+\.html$/i.test(location.pathname)) return;
+
+  if (!document.querySelector('link[href*="tet-footer.css"]')) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/css/tet-footer.css?v=1";
+    document.head.appendChild(css);
+  }
+
+  if (!document.querySelector('script[src*="tet-footer.js"]')) {
+    const js = document.createElement("script");
+    js.src = "/js/tet-footer.js?v=1";
+    document.head.appendChild(js);
+  }
+})();
