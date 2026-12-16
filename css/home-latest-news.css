@@ -151,3 +151,105 @@
     font-size: 16px;
   }
 }
+/* V5.3.9 - Dong bo chieu rong cac khoi trang chu */
+
+#homeLatestNews ~ section:is(
+  .intro, .heritage, .explore,
+  .heritage-hub, .motrach-donate-section
+) {
+  padding-inline: clamp(14px, 2.5vw, 48px);
+}
+
+/* Mo rong cac khoi noi dung */
+#homeLatestNews ~ section :is(
+  .intro-grid, .heritage-grid, .explore-grid,
+  .heritage-hub-inner, .motrach-donate-card
+) {
+  max-width: 1560px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Tieu de khu vuc */
+#homeLatestNews ~ section .section-title {
+  max-width: 1120px;
+}
+
+#homeLatestNews ~ section .section-title h2,
+#homeLatestNews ~ section #heritage-hub-title {
+  font-size: clamp(32px, 3.8vw, 52px);
+  line-height: 1.3;
+}
+
+#homeLatestNews ~ section .section-title p,
+#homeLatestNews ~ section .heritage-hub-heading p {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.7;
+}
+
+/* Ve Mo Trach */
+#homeLatestNews ~ .intro .intro-content h2 {
+  font-size: clamp(28px, 2.8vw, 40px);
+}
+
+#homeLatestNews ~ .intro .intro-content p {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+/* Di tich, kham pha, khong gian di san */
+#homeLatestNews ~ section :is(
+  .heritage-card, .explore-card, .heritage-hub-card
+) h3 {
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.4;
+}
+
+#homeLatestNews ~ section :is(
+  .heritage-card, .explore-card, .heritage-hub-card
+) p {
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+#homeLatestNews ~ .explore .explore-card {
+  height: auto;
+}
+
+#homeLatestNews ~ .heritage .card-content strong {
+  font-size: 18px;
+}
+
+/* Cac nut lien ket */
+#homeLatestNews ~ section :is(
+  .btn, .explore-more, .heritage-hub-link
+) {
+  font-size: 18px;
+}
+
+/* Khu vuc ung ho tu sua dinh lang */
+#homeLatestNews ~ .motrach-donate-section h2 {
+  font-size: clamp(25px, 2.5vw, 38px);
+}
+
+#homeLatestNews ~ .motrach-donate-section p {
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+/* Toi uu cho dien thoai */
+@media (max-width: 600px) {
+  #homeLatestNews ~ section :is(
+    .intro-content, .heritage-card,
+    .explore-card, .heritage-hub-card,
+    .motrach-donate-content
+  ) p {
+    font-size: 17px;
+  }
+
+  #homeLatestNews ~ section :is(
+    .btn, .explore-more, .heritage-hub-link
+  ) {
+    font-size: 16px;
+  }
+}
