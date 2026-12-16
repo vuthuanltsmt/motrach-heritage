@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Âm nhạc Mộ Trạch | Di sản Mộ Trạch</title>
+<meta name="description" content="Không gian lưu giữ và giới thiệu ca khúc về Mộ Trạch, quê hương, âm nhạc truyền thống, nhạc xuân và nhạc không lời.">
+<link rel="canonical" href="https://disanmotrach.com.vn/pages/am-nhac.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Âm nhạc Mộ Trạch">
+<meta property="og:description" content="Giai điệu quê hương – Âm vang di sản">
+<meta property="og:url" content="https://disanmotrach.com.vn/pages/am-nhac.html">
+<meta property="og:image" content="https://disanmotrach.com.vn/images/am-nhac-motrach.webp">
+<link rel="stylesheet" href="../css/am-nhac.css?v=1">
+<link rel="stylesheet" href="../css/tet-footer.css?v=1">
+<script defer src="../js/am-nhac.js?v=1"></script>
+<script defer src="../js/tet-footer.js?v=1"></script>
+</head>
+<body class="mt-music-page">
+<a class="music-skip" href="#music-main" data-music="skip">Bỏ qua điều hướng</a>
+<header class="music-header">
+ <div class="music-wrap music-header-inner">
+  <a class="music-brand" href="../index.html" data-music="brand">🏛 DI SẢN MỘ TRẠCH</a>
+  <nav aria-label="Điều hướng chính" data-music-aria="navigation">
+   <a href="../index.html" data-music="home">Trang chủ</a>
+   <a href="heritage.html" data-music="heritage">Di tích</a>
+   <a href="thu-vien.html" data-music="library">Thư viện</a>
+   <a href="am-nhac.html" aria-current="page" data-music="music">Âm nhạc</a>
+  </nav>
+  <div class="music-language" role="group" aria-label="Language selector">
+   <button type="button" data-music-lang="vi" aria-pressed="true">VI</button>
+   <button type="button" data-music-lang="en" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+<main id="music-main" class="music-wrap">
+ <div class="music-breadcrumb">
+  <a href="../index.html" data-music="home">Trang chủ</a><span aria-hidden="true">/</span>
+  <a href="thu-vien.html" data-music="library">Thư viện</a><span aria-hidden="true">/</span>
+  <span aria-current="page" data-music="music">Âm nhạc</span>
+ </div>
+ <section class="music-hero" aria-labelledby="music-hero-title">
+  <div class="music-hero-copy">
+   <p class="music-eyebrow" data-music="libraryFull">THƯ VIỆN DI SẢN SỐ</p>
+   <h1 id="music-hero-title" data-music="title">Âm nhạc Mộ Trạch</h1>
+   <div class="music-rule"></div>
+   <p class="music-tagline" data-music="tagline">Giai điệu quê hương – Âm vang di sản</p>
+   <p class="music-intro" data-music="intro">Lắng nghe những ca khúc về Mộ Trạch và quê hương, cùng các giai điệu truyền thống, nhạc xuân và nhạc không lời.</p>
+   <a class="music-primary" href="#music-catalog" data-music="browse">Khám phá danh mục ↓</a>
+  </div>
+  <figure class="music-hero-image">
+   <img src="../images/am-nhac-motrach.webp" width="1350" height="900" alt="Ảnh minh họa đàn bầu và sáo trúc bên sân đình" data-music-alt="coverAlt">
+   <figcaption data-music="illustration">Ảnh minh họa nhạc cụ truyền thống</figcaption>
+  </figure>
+ </section>
+ <section id="music-catalog" class="music-catalog" aria-labelledby="music-catalog-title">
+  <div class="music-catalog-heading">
+   <div><h2 id="music-catalog-title" data-music="catalog">Danh mục âm nhạc</h2><p data-music="catalogIntro">Tìm và chọn bản nhạc bạn muốn nghe.</p></div>
+   <span id="music-total" role="status" aria-live="polite">Đang tải…</span>
+  </div>
+  <div class="music-columns">
+   <section class="music-player" aria-labelledby="music-player-heading">
+    <div class="music-player-top"><span class="music-disc" aria-hidden="true">♫</span><h2 id="music-player-heading" data-music="player">Trình phát nhạc</h2></div>
+    <p class="music-selected-label" data-music="selected">BẢN NHẠC ĐANG CHỌN</p>
+    <h3 id="music-current-title" data-music="noneSelected">Chưa chọn bản nhạc</h3>
+    <p id="music-current-meta" class="music-muted"></p>
+    <p id="music-current-desc" class="music-current-desc" hidden></p>
+    <div class="music-play-area" id="music-play-area">
+     <p id="music-player-prompt" data-music="selectPrompt">Chọn một bài trong danh sách để nghe.</p>
+     <audio id="music-audio" controls preload="none" hidden></audio>
+     <div id="music-video" class="music-video" hidden></div>
+    </div>
+    <p id="music-play-status" class="music-play-status" role="status" aria-live="polite"></p>
+    <div class="music-transport">
+     <button type="button" id="music-prev" data-music="prev" disabled>⏮ Trước</button>
+     <button type="button" id="music-next" data-music="next" disabled>Tiếp ⏭</button>
+     <button type="button" id="music-shuffle" data-music="shuffle" aria-pressed="false" disabled>Ngẫu nhiên</button>
+     <button type="button" id="music-repeat" data-music="repeat" aria-pressed="false" disabled>Lặp lại</button>
+    </div>
+    <p id="music-play-mode-note" class="music-muted music-small" data-music="modeNote">Phát liên tục, ngẫu nhiên và lặp lại dành cho tệp âm thanh.</p>
+    <div id="music-source" class="music-source" hidden></div>
+   </section>
+   <section class="music-list-panel" aria-labelledby="music-list-heading">
+    <h2 id="music-list-heading" data-music="list">Danh sách bài hát</h2>
+    <div class="music-controls">
+     <div><label for="music-query" data-music="searchLabel">Tìm tên bài, tác giả hoặc ca sĩ</label>
+      <input id="music-query" type="search" placeholder="Nhập từ khóa..." data-music-placeholder="searchPlaceholder" autocomplete="off">
+     </div>
+     <div><label for="music-category" data-music="categoryLabel">Thể loại</label>
+      <select id="music-category">
+       <option value="all" data-music="all">Tất cả</option>
+       <optgroup label="Mộ Trạch và quê hương" data-music-label="groupHome">
+        <option value="motrach" data-music="motrach">Ca khúc về Mộ Trạch</option>
+        <option value="hometown" data-music="hometown">Giai điệu quê hương</option>
+       </optgroup>
+       <optgroup label="Âm nhạc truyền thống và mùa xuân" data-music-label="groupTraditional">
+        <option value="traditional" data-music="traditional">Âm nhạc truyền thống</option>
+        <option value="spring" data-music="spring">Nhạc xuân</option>
+        <option value="instrumental" data-music="instrumental">Nhạc không lời</option>
+       </optgroup>
+      </select>
+     </div>
+    </div>
+    <div class="music-list-title-row"><span id="music-result" role="status" aria-live="polite">Đang tải…</span><button type="button" id="music-reset" class="music-text-button" data-music="reset">Bỏ lọc</button></div>
+    <div id="music-list" class="music-list" aria-label="Danh sách bài hát" data-music-aria="list"></div>
+    <div id="music-empty" class="music-empty"><span aria-hidden="true" class="music-empty-icon">♪</span><h3 id="music-empty-title" data-music="loading">Đang tải danh mục…</h3><p id="music-empty-text"></p><button type="button" id="music-retry" class="music-secondary" data-music="retry" hidden>Thử lại</button></div>
+   </section>
+  </div>
+ </section>
+ <section class="music-contribute" aria-labelledby="music-contrib-title">
+  <div><h2 id="music-contrib-title" data-music="contribTitle">Góp một giai điệu cho quê hương</h2>
+  <p data-music="contribText">Chia sẻ bản thu hoặc đường dẫn chính thức cùng tên tác giả, người biểu diễn và thông tin quyền sử dụng. Ban biên tập sẽ đối chiếu trước khi đưa vào thư viện.</p></div>
+  <a href="lien-he.html" class="music-secondary" data-music="contact">Liên hệ gửi tư liệu →</a>
+ </section>
+ <noscript><p>Vui lòng bật JavaScript để sử dụng trình phát và danh mục. / Enable JavaScript to use the player and catalogue.</p></noscript>
+</main>
+<footer class="music-footer" data-mt-tet-footer-anchor>
+ <div class="music-wrap"><a href="../index.html" data-music="brand">🏛 DI SẢN MỘ TRẠCH</a><p data-music="footer">Gìn giữ di sản – Kết nối quê hương – Lan tỏa giá trị văn hiến</p><p><a href="thu-vien.html" data-music="backLibrary">← Quay về Thư viện di sản số</a></p></div>
+</footer>
+</body>
+</html>
