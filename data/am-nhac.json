@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "tracks": []
+  "tracks": [
+    {
+      "id": "motrach-001",
+      "title": "Dâng văn chầu Tổ",
+      "titleEn": "Ritual Hymn Honoring the Ancestor",
+      "category": "motrach",
+      "type": "youtube",
+      "src": "https://www.youtube.com/watch?v=LREqhimSFzo",
+      "source": "YouTube"
+    }
+  ]
 }
