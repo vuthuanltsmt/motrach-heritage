@@ -32,3 +32,122 @@
 @media(max-width:900px){#homeLatestNews .home-news-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:500px 230px 230px;}#homeLatestNews .home-news-featured{grid-row:auto;}#homeLatestNews .home-news-featured .home-news-media{flex-basis:250px;}#homeLatestNews .home-news-skeleton.home-news-featured{background:linear-gradient(180deg,#e7d9bf 0 250px,#fffaf1 250px);}}
 @media(max-width:600px){#homeLatestNews .home-news-header{align-items:flex-start;flex-direction:column;min-height:175px;}#homeLatestNews .home-news-grid{grid-template-rows:450px 240px 240px;}#homeLatestNews .home-news-featured .home-news-media{flex-basis:215px;}#homeLatestNews .home-news-skeleton.home-news-featured{background:linear-gradient(180deg,#e7d9bf 0 215px,#fffaf1 215px);}#homeLatestNews .home-news-body,#homeLatestNews .home-news-featured .home-news-body{padding:14px;}#homeLatestNews .home-news-card-title{font-size:17px;}#homeLatestNews .home-news-featured .home-news-card-title{font-size:20px;}#homeLatestNews .home-news-excerpt{font-size:13px;}}
 @media(prefers-reduced-motion:reduce){#homeLatestNews .home-news-media img{transition:none;}}
+/* V5.3.9 - Mo rong giao dien tin tuc trang chu */
+
+#homeLatestNews {
+  padding-inline: clamp(14px, 2.5vw, 48px);
+}
+
+#homeLatestNews .home-news-container {
+  max-width: 1560px;
+  width: 100%;
+}
+
+#homeLatestNews .home-news-heading {
+  font-size: clamp(30px, 3vw, 42px);
+}
+
+#homeLatestNews .home-news-overline {
+  font-size: 14px;
+}
+
+#homeLatestNews .home-news-description {
+  font-size: 18px;
+}
+
+#homeLatestNews .home-news-all {
+  font-size: 18px;
+}
+
+#homeLatestNews .home-news-grid {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(320px, auto));
+  gap: 22px;
+}
+
+#homeLatestNews .home-news-featured .home-news-media {
+  flex-basis: clamp(270px, 23vw, 330px);
+}
+
+#homeLatestNews .home-news-card-title {
+  font-size: clamp(20px, 1.65vw, 24px);
+  line-height: 1.4;
+  -webkit-line-clamp: 3;
+}
+
+#homeLatestNews .home-news-featured .home-news-card-title {
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+
+#homeLatestNews .home-news-excerpt {
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-line-clamp: 3;
+}
+
+#homeLatestNews .home-news-featured .home-news-excerpt {
+  -webkit-line-clamp: 4;
+}
+
+#homeLatestNews .home-news-meta,
+#homeLatestNews .home-news-date {
+  font-size: 14px;
+}
+
+#homeLatestNews .home-news-badge {
+  font-size: 12px;
+}
+
+#homeLatestNews .home-news-read-more {
+  font-size: 16px;
+}
+
+/* May tinh bang */
+@media (max-width: 900px) {
+  #homeLatestNews .home-news-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 16px;
+  }
+
+  #homeLatestNews .home-news-card {
+    min-height: 280px;
+  }
+
+  #homeLatestNews .home-news-body {
+    flex: 1 1 auto;
+  }
+}
+
+/* Dien thoai */
+@media (max-width: 600px) {
+  #homeLatestNews .home-news-header {
+    min-height: auto;
+  }
+
+  #homeLatestNews .home-news-card {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #homeLatestNews .home-news-media,
+  #homeLatestNews .home-news-featured .home-news-media {
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  #homeLatestNews .home-news-card-title {
+    font-size: 20px;
+  }
+
+  #homeLatestNews .home-news-featured .home-news-card-title {
+    font-size: 23px;
+  }
+
+  #homeLatestNews .home-news-excerpt,
+  #homeLatestNews .home-news-description {
+    font-size: 16px;
+  }
+}
