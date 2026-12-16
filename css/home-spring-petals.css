@@ -1,0 +1,78 @@
+/* Di sản Mộ Trạch | V5.3.7 | Hoa đào trên ảnh banner trang chủ */
+.mt-home-petal-root{position:relative}
+.mt-home-petal-stage{
+  position:absolute;
+  z-index:2;
+  top:var(--mt-stage-top,0px);
+  left:var(--mt-stage-left,0px);
+  width:var(--mt-stage-width,0px);
+  height:var(--mt-stage-height,0px);
+  overflow:hidden;
+  pointer-events:none;
+  isolation:isolate;
+}
+.mt-home-petal{
+  position:absolute;
+  top:-22px;
+  left:var(--mt-left);
+  width:var(--mt-size);
+  height:calc(var(--mt-size) * 1.13);
+  background:radial-gradient(ellipse at 30% 25%,#fff0f5 0%,#f4a2c0 34%,#df638d 69%,#b52d61 100%);
+  border-radius:70% 39% 68% 38% / 58% 42% 82% 42%;
+  opacity:0;
+  pointer-events:none;
+  transform-origin:center;
+  animation:mt-home-petal-fall var(--mt-duration) linear var(--mt-delay) infinite;
+}
+.mt-home-petal:nth-child(3n){
+  background:radial-gradient(ellipse at 35% 25%,#ffe6ec 0%,#ee8ba9 40%,#ce386b 87%);
+}
+@keyframes mt-home-petal-fall{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--mt-rotation)) scaleX(.94)}
+  11%{opacity:var(--mt-opacity)}
+  25%{transform:translate3d(calc(var(--mt-drift) * .8),calc(var(--mt-fall) * .25),0) rotate(calc(var(--mt-rotation) + 85deg)) scaleX(.55)}
+  50%{transform:translate3d(calc(var(--mt-drift) * -.55),calc(var(--mt-fall) * .5),0) rotate(calc(var(--mt-rotation) + 175deg)) scaleX(1)}
+  75%{transform:translate3d(var(--mt-drift),calc(var(--mt-fall) * .75),0) rotate(calc(var(--mt-rotation) + 265deg)) scaleX(.62)}
+  89%{opacity:var(--mt-opacity)}
+  100%{opacity:0;transform:translate3d(calc(var(--mt-drift) * .35),var(--mt-fall),0) rotate(calc(var(--mt-rotation) + 355deg)) scaleX(.92)}
+}
+.mt-home-petal-stage.mt-home-petal-paused .mt-home-petal{animation-play-state:paused}
+.mt-home-petal-stage.mt-home-petal-off .mt-home-petal{display:none}
+.mt-home-petal-toggle{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  z-index:1;
+  box-sizing:border-box;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  margin:0;
+  border:1px solid rgba(255,227,175,.8);
+  border-radius:50%;
+  color:#fff3d6;
+  background:rgba(77,25,26,.82);
+  font:700 14px/1 Arial,sans-serif;
+  cursor:pointer;
+  pointer-events:auto;
+  touch-action:manipulation;
+}
+.mt-home-petal-toggle:hover,.mt-home-petal-toggle:focus-visible{
+  background:#fff1d6;
+  color:#721f20;
+  outline:2px solid #fff1d6;
+  outline-offset:2px;
+}
+@media(max-width:600px){
+  .mt-home-petal:nth-child(n+11){display:none}
+  .mt-home-petal{width:calc(var(--mt-size) * .7);height:calc(var(--mt-size) * .79)}
+  .mt-home-petal-toggle{width:29px;height:29px;right:8px;bottom:8px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mt-home-petal-stage{display:none!important}
+}
+@media print{
+  .mt-home-petal-stage{display:none!important}
+}
