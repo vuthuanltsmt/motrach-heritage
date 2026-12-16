@@ -235,7 +235,40 @@
     ["Xem di tích →", "View heritage site →"],
     ["Đọc bài →", "Read article →"]
   ]);
+// V5.3.6: Bổ sung bản dịch giao diện
+[
+  ["Tìm không dấu, gần đúng khi gõ sai nhẹ; lọc theo 6 nhóm nội dung.", "Search without diacritics or with minor typing errors; filter by six content categories."],
+  ["🎓 Danh nhân", "🎓 Notable Figures"],
+  ["🌳 Gia phả", "🌳 Genealogy"],
+  ["🏘️ Dòng họ", "🏘️ Family Lineages"],
+  ["📚 Tư liệu", "📚 Resources"],
+  ["Nhập từ khóa để tìm kiếm, ví dụ: Vũ Hồn, Thế Khoa Đường, văn bia.", "Enter a keyword, e.g. Vũ Hồn, Thế Khoa Đường, or inscriptions."],
+  ["Đang tải các nguồn dữ liệu…", "Loading data sources…"],
+  ["Đang tải dữ liệu…", "Loading data…"],
+  ["Chưa tìm thấy nội dung phù hợp. Thử từ khóa ngắn hơn hoặc chọn Tất cả.", "No matching content found. Try a shorter keyword or select All."],
+  ["Xem hồ sơ →", "View profile →"],
+  ["Xem gia phả →", "View genealogy →"],
+  ["Xem dòng họ →", "View family lineage →"],
+  ["Mở mục tư liệu →", "Open resource →"],
 
+  ["Huy động ủng hộ tu sửa đình làng Mộ Trạch", "Support the Restoration of Mo Trach Communal House"],
+
+  ["Kính mong bà con, con em quê hương và những người yêu mến di sản cùng chung tay ủng hộ để tu sửa, gìn giữ và phát huy giá trị lịch sử, văn hóa của đình làng Mộ Trạch.", "We warmly invite residents, descendants of Mo Trach and heritage supporters to help restore, preserve and promote the historical and cultural values of Mo Trach Communal House."],
+
+  ["Mỗi sự ủng hộ là một tấm lòng quý báu, góp phần tu sửa và bảo tồn đình làng Mộ Trạch cho hôm nay và các thế hệ mai sau.", "Every contribution is deeply appreciated and helps restore and preserve Mo Trach Communal House for present and future generations."],
+
+  ["📱 Quét mã QR để ủng hộ", "📱 Scan the QR Code to Contribute"],
+
+  ["Mở ứng dụng ngân hàng, chọn quét QR và nhập số tiền bạn muốn ủng hộ.", "Open your banking app, scan the QR code and enter the amount you wish to contribute."],
+
+  ["Sự ủng hộ của quý vị là nguồn động viên quý báu, góp phần tu sửa, bảo tồn đình làng Mộ Trạch và gìn giữ những giá trị văn hóa truyền thống của quê hương cho các thế hệ mai sau.", "Your generous support helps restore and preserve Mo Trach Communal House and safeguard our homeland's traditional cultural heritage for future generations."],
+
+  ["Việc ủng hộ tu sửa đình làng Mộ Trạch hoàn toàn trên tinh thần tự nguyện.", "Contributing to the restoration of Mo Trach Communal House is entirely voluntary."],
+
+  ["Mọi tấm lòng ủng hộ đều được trân trọng và ghi nhận.", "Every contribution is sincerely appreciated and acknowledged."],
+
+  ["Việc ủng hộ tu sửa đình làng Mộ Trạch hoàn toàn trên tinh thần tự nguyện. Mọi tấm lòng ủng hộ đều được trân trọng và ghi nhận.", "Contributing to the restoration of Mo Trach Communal House is entirely voluntary. Every contribution is sincerely appreciated and acknowledged."]
+].forEach(([vi, en]) => exact.set(vi, en));
   const attrExact = new Map([
     ["Mở menu", "Open menu"],
     ["Nhập từ khóa tìm kiếm", "Enter a search keyword"],
@@ -271,7 +304,32 @@
       /^Số tài khoản:\s*/g,
       "Account number: "
     );
+// V5.3.6: Dịch nhãn có số lượng thay đổi
+const countLabel = text.match(/^(\s*)(.+?)\s+\((\d+)\)(\s*)$/u);
 
+if (countLabel) {
+  const label = exact.get(normalize(countLabel[2]));
+  if (label !== undefined) {
+    text = countLabel[1] + label + " (" + countLabel[3] + ")" + countLabel[4];
+  }
+}
+
+text = text.replace(
+  /Đã tải\s+(\d+)\s+nội dung(?: trong nhóm ([^\n]+?))?\./g,
+  (_, count, group) => group
+    ? "Loaded " + count + " items in " + (exact.get(normalize(group)) ?? group) + "."
+    : "Loaded " + count + " items."
+);
+
+text = text.replace(
+  /Tìm thấy\s+(\d+)\s+kết quả cho\s+“([^”]*)”\s+\(đang tải thêm dữ liệu\)\./g,
+  "Found $1 results for “$2” (loading more data)."
+);
+
+text = text.replace(
+  /Xem thêm\s+\((\d+)\s+kết quả còn lại\)/g,
+  "Show more ($1 remaining results)"
+);
     return text;
   }
 
@@ -372,7 +430,7 @@
       "tim-kiem.html": ["Tìm kiếm - Di sản Mộ Trạch", "Search - Mo Trach Heritage"],
       "hoi-dap.html": ["Hỏi đáp - Di sản Mộ Trạch", "Q&A - Mo Trach Heritage"],
       "lien-he.html": ["Liên hệ - Di sản Mộ Trạch", "Contact - Mo Trach Heritage"],
-      "donate.html": ["Ủng hộ phát triển - Di sản Mộ Trạch", "Support Development - Mo Trach Heritage"]
+     "donate.html": ["Ủng hộ tu sửa đình làng Mộ Trạch | Di sản Mộ Trạch", "Support the Restoration of Mo Trach Communal House | Mo Trach Heritage"]
     };
 
     if (titles[file]) {
