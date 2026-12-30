@@ -1,4 +1,6 @@
 import { supabase } from "./supabase-client.js";
+import { createResources } from "./admin-post-resources.js";
+const resources = createResources(supabase);
 
 
 /* =====================================================
@@ -144,6 +146,7 @@ function setLoading(
     mode = "publish"
 ) {
 
+    resources.setBusy(loading);
     saveDraftButton.disabled =
         loading;
 
@@ -1064,6 +1067,7 @@ async function loadExistingPost() {
 
         existingPost =
             data;
+        resources.load(data);
 
 
         titleInput.value =
@@ -1253,7 +1257,7 @@ async function savePost(status) {
 
     if (
         status === "published" &&
-        !content
+        !content && !resources.hasContent()
     ) {
 
         showMessage(
@@ -1281,6 +1285,7 @@ async function savePost(status) {
     try {
 
         validateFiles();
+        resources.validate();
 
 
         showMessage(
@@ -1431,7 +1436,9 @@ async function savePost(status) {
         }
 
 
+        const resourceData = await resources.prepare(currentUser.id);
         const postData = {
+            ...resourceData,
 
             title:
                 title,
@@ -1638,6 +1645,7 @@ category:
 
         existingPost =
             savedPost;
+        await resources.committed(savedPost);
 
 
         /*
@@ -1773,6 +1781,7 @@ postForm.addEventListener(
 ===================================================== */
 
 async function init() {
+    setLoading(true);
 
     const isAdmin =
         await checkAdmin();
@@ -1785,12 +1794,13 @@ async function init() {
 
     if (currentPostId) {
 
-        await loadExistingPost();
+        if (!await loadExistingPost()) return;
 
     } else {
 
         refreshButtonLabels();
     }
+    setLoading(false);
 }
 
 

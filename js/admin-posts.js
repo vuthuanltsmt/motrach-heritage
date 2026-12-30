@@ -1,3 +1,4 @@
+import { filesOf, removeFiles } from "./post-resources.js";
 import { supabase } from "./supabase-client.js";
 
 
@@ -219,7 +220,8 @@ async function loadPosts() {
                     cover_image_url,
                     gallery_images,
                     audio_url,
-                    video_url
+                    video_url,
+                    attachments
                 `)
                 .order(
                     "created_at",
@@ -580,6 +582,7 @@ async function removePostFiles(
     post
 ) {
 
+    await removeFiles(supabase, filesOf(post).map(d=>d.path));
     const imagePaths = [];
     const mediaPaths = [];
 
@@ -766,7 +769,7 @@ async function deletePost(
         */
 
         const {
-            error
+            data: deleted, error
         } =
             await supabase
                 .from("posts")
@@ -774,7 +777,7 @@ async function deletePost(
                 .eq(
                     "id",
                     postId
-                );
+                ).select("id").single();
 
 
         if (error) {

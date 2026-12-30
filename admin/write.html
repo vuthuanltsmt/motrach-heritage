@@ -377,6 +377,7 @@
 
         }
     </style>
+<link rel="stylesheet" href="../css/post-resources.css?v=1">
 </head>
 
 
@@ -590,13 +591,12 @@
             <div class="form-group">
 
                 <label for="content">
-                    Nội dung bài viết *
+                    Nội dung bài viết (hoặc thêm tài liệu/liên kết)
                 </label>
 
                 <textarea
                     id="content"
                     placeholder="Nhập nội dung bài viết tại đây..."
-                    required
                 ></textarea>
 
                 <div class="hint">
@@ -774,7 +774,19 @@
             </div>
 
 
-            <!-- THÔNG BÁO -->
+            <fieldset class="pr-panel" id="postResourcesEditor" disabled>
+ <legend>Tài liệu và liên kết bài báo</legend>
+ <h3>Tệp đính kèm</h3>
+ <p class="pr-note">PDF, Word, Excel, PowerPoint, ZIP · Tối đa 10 tệp, 20 MB/tệp. Tệp bản nháp không mở cho độc giả.</p>
+ <input id="resourceFiles" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip">
+ <div id="resourceFileList"></div>
+ <h3>Bài báo và nguồn tham khảo</h3>
+ <p class="pr-note">Dán đường dẫn, lấy thông tin hoặc nhập thủ công. Chỉ đăng nội dung được phép sử dụng.</p>
+ <div id="resourceLinkList"></div>
+ <button type="button" class="pr-button" id="resourceAddLink">+ Thêm liên kết</button>
+ <p id="resourceNotice" class="pr-note" role="status"></p>
+ </fieldset>
+ <!-- THÔNG BÁO -->
 
             <div id="message"></div>
 
@@ -812,7 +824,7 @@
 
 <script
     type="module"
-  src="../js/admin-write.js?v=2"
+  src="../js/admin-write.js?v=resources1"
 ></script>
 <script
     type="module"

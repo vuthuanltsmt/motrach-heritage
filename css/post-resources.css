@@ -1,0 +1,15 @@
+.pr-panel{min-width:0;margin:24px 0;padding:20px;border:1px solid #e5d5cc;border-radius:12px;background:#fffdf9;color:#29201d}
+fieldset.pr-panel legend,.pr-heading{color:#800000;font-weight:700;font-size:1.15rem}
+.pr-panel h3{font-size:1rem;color:#800000;margin:18px 0 8px}
+.pr-panel[hidden],.pr-panel [hidden]{display:none!important}
+.pr-item{display:grid;gap:8px;min-width:0;padding:14px;margin:10px 0;border:1px solid #e7ded6;border-radius:9px;background:#fff;overflow-wrap:anywhere}
+.pr-item small,.pr-note{font-size:.86rem;color:#695c55}
+.pr-item p{margin:0;line-height:1.6}
+.pr-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pr-button{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;padding:8px 12px;border:1px solid #800000;border-radius:6px;background:#fff;color:#800000;font:inherit;font-size:.9rem;font-weight:600;text-decoration:none;cursor:pointer}
+.pr-button:hover{background:#800000;color:#fff}.pr-button:disabled{opacity:.45;cursor:not-allowed}
+.pr-field{display:grid;gap:4px;font-size:.9rem}.pr-field input{box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid #d7c9bd;border-radius:6px;font:inherit}
+.pr-link{color:#800000;font-weight:700;text-decoration:underline}
+.pr-pdf{display:block;width:100%;height:min(72vh,700px);border:1px solid #ddd;border-radius:6px;margin-top:10px}
+.pr-heading{margin:18px 0 10px}
+@media(max-width:600px){.pr-panel{padding:12px}.pr-item{padding:10px}}
