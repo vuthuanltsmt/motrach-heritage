@@ -1,4 +1,5 @@
 import { supabase, createReaderClient } from "./supabase-client.js";
+import { renderResources } from "./public-post-resources.js";
 import { mountPostComments } from "./post-comments.js";
 
 const STORAGE_KEY = "motrach-language";
@@ -301,6 +302,7 @@ function renderPost(rawPost) {
     }
 
 
+    renderResources(supabase, rawPost, getLanguage());
     renderGallery(
         post.gallery_images
     );
@@ -399,6 +401,8 @@ async function loadPost() {
                     gallery_images,
                     audio_url,
                     video_url,
+                    attachments,
+                    external_links,
                     status,
                     published_at,
                     created_at
