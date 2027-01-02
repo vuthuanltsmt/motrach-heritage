@@ -516,15 +516,111 @@ document.addEventListener(
         ======================================
         */
 
-        L.tileLayer(
-            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-            {
-                maxZoom: 19,
+      /* NEN BAN DO TU DONG DU PHONG */
+{
+    const mapTilerKey = "Gv2klPAovXOvUEcO7E30";
 
-                attribution:
-                    '&copy; OpenStreetMap contributors'
+    const osmLayer = L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+        }
+    );
+
+    const backupLayer = L.tileLayer(
+        `https://api.maptiler.com/maps/streets-v4/{z}/{x}/{y}.png?key=${mapTilerKey}`,
+        {
+            tileSize: 512,
+            zoomOffset: -1,
+            minZoom: 1,
+            maxZoom: 19,
+            crossOrigin: true,
+            attribution:
+                '&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> ' +
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+        }
+    );
+
+    let tileErrors = 0;
+    let tilesLoaded = 0;
+    let switched = false;
+    let loadTimer;
+
+    function switchToBackup() {
+        if (switched) return;
+        if (mapTilerKey === "YOUR_MAPTILER_API_KEY") return;
+
+        switched = true;
+        clearTimeout(loadTimer);
+
+        setTimeout(function () {
+            console.warn("Chuyen sang ban do MapTiler");
+
+            map.removeLayer(osmLayer);
+            backupLayer.addTo(map);
+
+            const logo = L.control({
+                position: "bottomleft"
+            });
+
+            logo.onAdd = function () {
+                const el = L.DomUtil.create("div");
+
+                el.innerHTML =
+                    '<a href="https://www.maptiler.com/" target="_blank" rel="noopener">' +
+                    '<img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler logo">' +
+                    '</a>';
+
+                L.DomEvent.disableClickPropagation(el);
+                return el;
+            };
+
+            logo.addTo(map);
+        }, 0);
+    }
+
+    osmLayer.on("loading", function () {
+        if (switched) return;
+
+        tileErrors = 0;
+        tilesLoaded = 0;
+        clearTimeout(loadTimer);
+
+        loadTimer = setTimeout(function () {
+            if (tilesLoaded === 0) {
+                switchToBackup();
             }
-        ).addTo(map);
+        }, 8000);
+    });
+
+    osmLayer.on("tileload", function () {
+        tilesLoaded++;
+        clearTimeout(loadTimer);
+    });
+
+    osmLayer.on("tileerror", function () {
+        tileErrors++;
+
+        if (tileErrors >= 3 && tileErrors > tilesLoaded) {
+            switchToBackup();
+        }
+    });
+
+    osmLayer.on("load", function () {
+        clearTimeout(loadTimer);
+
+        if (tilesLoaded === 0 && tileErrors > 0) {
+            switchToBackup();
+        }
+    });
+
+    backupLayer.once("tileerror", function () {
+        console.warn("MapTiler cung gap loi tai.");
+    });
+
+    osmLayer.addTo(map);
+}
 
 
 
